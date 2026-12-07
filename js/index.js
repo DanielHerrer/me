@@ -23,6 +23,7 @@ const storage = {
 //   data-i18n-alt="clave"          -> atributo alt
 //   data-i18n-placeholder="clave"  -> atributo placeholder
 //   data-i18n-aria-label="clave"   -> atributo aria-label
+//   data-i18n-title="clave"        -> atributo title
 const translations = {
     es: {
         'skip': 'Saltar al contenido',
@@ -91,6 +92,13 @@ const translations = {
         'submit-4': 'Enviar mensaje',
         'note-4': 'Te respondo dentro de las 48 horas.',
         'rights': 'Todos los derechos reservados',
+        'footer-tagline': 'Desarrollador Full-Stack Java. Diseño y construyo sitios web de punta a punta.',
+        'footer-cta-eyebrow': '¿Tenés una idea?',
+        'footer-cta-title': 'Hablemos',
+        'footer-nav': 'Navegación',
+        'footer-contact': 'Contacto',
+        'footer-resources': 'Recursos',
+        'back-top': 'Volver al inicio',
 
         // Textos de los botones (no están en el HTML con data-i18n)
         'lang-label': 'Idioma',
@@ -167,6 +175,13 @@ const translations = {
         'submit-4': 'Send message',
         'note-4': 'I will reply within 48 hours.',
         'rights': 'All rights reserved',
+        'footer-tagline': 'Full-Stack Java Developer. I design and build websites end to end.',
+        'footer-cta-eyebrow': 'Got an idea?',
+        'footer-cta-title': "Let's talk",
+        'footer-nav': 'Navigation',
+        'footer-contact': 'Contact',
+        'footer-resources': 'Resources',
+        'back-top': 'Back to top',
 
         'lang-label': 'Language',
         'theme-to-light': 'Switch to light mode',
@@ -242,6 +257,13 @@ const translations = {
         'submit-4': 'Enviar mensagem',
         'note-4': 'Respondo em até 48 horas.',
         'rights': 'Todos os direitos reservados',
+        'footer-tagline': 'Desenvolvedor Full-Stack Java. Projeto e construo sites de ponta a ponta.',
+        'footer-cta-eyebrow': 'Tem uma ideia?',
+        'footer-cta-title': 'Vamos conversar',
+        'footer-nav': 'Navegação',
+        'footer-contact': 'Contato',
+        'footer-resources': 'Recursos',
+        'back-top': 'Voltar ao início',
 
         'lang-label': 'Idioma',
         'theme-to-light': 'Ativar modo claro',
@@ -276,8 +298,8 @@ function applyLanguage(lang) {
         if (text !== undefined) el.textContent = text;
     });
 
-    // Atributos traducibles: alt, placeholder y aria-label.
-    ['alt', 'placeholder', 'aria-label'].forEach((attr) => {
+    // Atributos traducibles: alt, placeholder, aria-label y title.
+    ['alt', 'placeholder', 'aria-label', 'title'].forEach((attr) => {
         document.querySelectorAll(`[data-i18n-${attr}]`).forEach((el) => {
             const text = dict[el.getAttribute(`data-i18n-${attr}`)];
             if (text !== undefined) el.setAttribute(attr, text);
@@ -433,24 +455,29 @@ window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
 // Resalta en el menú la sección que se está viendo.
+function setActiveLink(id) {
+    navLinks.forEach((a) => {
+        const active = a.getAttribute('href') === `#${id}`;
+        a.classList.toggle('is-active', active);
+        if (active) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+    });
+}
+
 if ('IntersectionObserver' in window) {
-    const linkFor = (id) => document.querySelector(`.nav-menu a[href="#${id}"]`);
     const spy = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            navLinks.forEach((a) => {
-                a.classList.remove('is-active');
-                a.removeAttribute('aria-current');
-            });
-            const link = linkFor(entry.target.id);
-            if (link) {
-                link.classList.add('is-active');
-                link.setAttribute('aria-current', 'true');
-            }
+            if (entry.isIntersecting) setActiveLink(entry.target.id);
         });
     }, { rootMargin: '-45% 0px -50% 0px' }); // franja en el medio de la pantalla
 
     document.querySelectorAll('#perfil, .container-field').forEach((s) => spy.observe(s));
+
+    // Al llegar al final (donde se ve el footer) se marca la última sección.
+    window.addEventListener('scroll', () => {
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+        if (atBottom) setActiveLink('contacto');
+    }, { passive: true });
 }
 
 /* ============= ACTUALIZAR AÑO FOOTER ============================= */

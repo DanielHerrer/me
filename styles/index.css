@@ -1445,17 +1445,271 @@ a.contact-method:focus-visible {
     }
 }
 
-/* FOOTER_____________________________________- */
+/* FOOTER ______________________________________________________________
+   Marca + llamado a contactar, columnas de links y barra de copyright.
+   Usa las variables del tema, así funciona en claro y oscuro. */
 .footer {
-    background-color: black;
-    color: #fff;
-    text-align: center;
-    padding: 2em;
+    position: relative;
+    overflow: hidden;
+    padding: 72px 10vw 28px;
+    background-color: var(--color-primary);
+    color: var(--color-text);
+    transition: background-color 0.3s ease;
+}
+
+/* línea de acento arriba, que se desvanece hacia los costados */
+.footer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--color-main), transparent);
+    opacity: 0.6;
+}
+
+/* brillo suave detrás del contenido */
+.footer::after {
+    content: "";
+    position: absolute;
+    top: -220px;
+    left: 50%;
+    width: 640px;
+    height: 360px;
+    transform: translateX(-50%);
+    background: radial-gradient(closest-side, var(--color-main-soft), transparent);
+    pointer-events: none;
+}
+
+.footer-inner {
+    position: relative;
+    z-index: 1;
 }
 
 .footer p {
     margin: 0;
+}
+
+/* --- Arriba: marca + CTA --- */
+.footer-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.footer-logo {
+    display: inline-block;
+    margin-bottom: 10px;
+    font-family: var(--font-title);
+    font-size: 3.2rem;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+.footer-tagline {
+    max-width: 42ch;
+    color: var(--color-text-dim);
+    font-size: 0.95rem;
+    line-height: 1.55;
+}
+
+.footer-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 14px !important;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-main);
+}
+
+.footer-status .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #2ecc71;
+    animation: contactPulse 2.4s infinite;
+}
+
+/* Botón grande "¿Tenés una idea? Hablemos →" */
+.footer-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 22px;
+    padding: 12px 12px 12px 28px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 999px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    text-decoration: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.footer-cta-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-cta-eyebrow {
+    font-size: 0.75rem;
+    color: var(--color-text-dim);
+}
+
+.footer-cta-title {
+    font-family: var(--font-title);
+    font-size: 2rem;
+    line-height: 1;
+    letter-spacing: 0.03em;
+}
+
+.footer-cta-icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-main), #0066cc);
+    color: #fff;
+    font-size: 1.05rem;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.footer-cta:hover {
+    border-color: var(--color-main);
+    box-shadow: 0 0 0 5px var(--color-main-soft);
+    transform: translateY(-2px);
+}
+
+.footer-cta:hover .footer-cta-icon {
+    transform: rotate(-45deg);
+}
+
+/* --- Medio: columnas --- */
+.footer-cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 32px;
+    padding: 40px 0;
+}
+
+.footer-col-title {
+    margin-bottom: 16px !important;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-main);
+}
+
+.footer-col ul {
+    margin: 0;
     padding: 0;
+    list-style: none;
+}
+
+.footer-col li + li {
+    margin-top: 10px;
+}
+
+.footer-col a,
+.footer-plain {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-text-dim);
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-col i {
+    width: 16px;
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+.footer-col a:hover {
+    color: var(--color-text);
+    transform: translateX(3px);
+}
+
+/* --- Abajo: copyright --- */
+.footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-border);
+    font-size: 0.82rem;
+    color: var(--color-text-dim);
+}
+
+/* "Volver al inicio" + flecha en círculo */
+.footer-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+    color: var(--color-text-dim);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-back:hover {
+    color: var(--color-text);
+}
+
+.footer-top-btn {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 50%;
+    background: var(--color-surface);
+    color: var(--color-text);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.footer-back:hover .footer-top-btn {
+    border-color: var(--color-main);
+    box-shadow: 0 0 0 4px var(--color-main-soft);
+    transform: translateY(-2px);
+}
+
+.footer a:focus-visible {
+    outline: 2px solid var(--color-main);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .footer-status .dot {
+        animation: none;
+    }
+
+    .footer-cta,
+    .footer-cta-icon,
+    .footer-col a,
+    .footer-top-btn {
+        transition: none;
+    }
+
+    .footer-cta:hover,
+    .footer-cta:hover .footer-cta-icon,
+    .footer-col a:hover,
+    .footer-back:hover .footer-top-btn {
+        transform: none;
+    }
 }
 
 
@@ -1609,6 +1863,25 @@ a.contact-method:focus-visible {
 
     .head-right .head-right-name {
         margin-top: 0;
+    }
+
+    /* FOOTER: todo en una columna */
+    .footer {
+        padding: 56px 5vw 24px;
+    }
+
+    .footer-cta {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .footer-cols {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    /* copyright arriba; "volver al inicio" abajo a la derecha */
+    .footer-copy {
+        width: 100%;
     }
 
     /* las redes bajan a otra línea: el separador vertical sobra */
