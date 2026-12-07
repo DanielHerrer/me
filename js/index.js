@@ -17,7 +17,7 @@ const storage = {
    ========================================================= */
 
 // Todos los textos en un solo lugar. Para agregar o cambiar
-// una traducción solo se edita acá, en los dos idiomas juntos.
+// una traducción solo se edita acá, en los tres idiomas juntos.
 // En el HTML cada elemento indica su clave con:
 //   data-i18n="clave"              -> textContent
 //   data-i18n-alt="clave"          -> atributo alt
@@ -40,6 +40,9 @@ const translations = {
         'aria-linkedin': 'Perfil de LinkedIn (se abre en una nueva pestaña)',
         'aria-github': 'Perfil de GitHub (se abre en una nueva pestaña)',
 
+        'eyebrow-2': 'Portfolio',
+        'eyebrow-1': 'Trayectoria',
+        'eyebrow-4': 'Hablemos',
         'title-2': 'Proyectos Destacados',
         'description-2': 'Desafíos técnicos que aplican las tecnologías aprendidas.',
         'card-hyper': 'Servicio de oxigenoterapia hiperbárica',
@@ -90,10 +93,12 @@ const translations = {
         'rights': 'Todos los derechos reservados',
 
         // Textos de los botones (no están en el HTML con data-i18n)
-        'lang-btn': 'EN',
-        'lang-aria': 'Switch to English',
+        'lang-label': 'Idioma',
         'theme-to-light': 'Activar modo claro',
         'theme-to-dark': 'Activar modo oscuro',
+        'menu-open': 'Abrir menú',
+        'menu-close': 'Cerrar menú',
+        'nav-home': 'Ir al inicio',
     },
     en: {
         'skip': 'Skip to content',
@@ -111,6 +116,9 @@ const translations = {
         'aria-linkedin': 'LinkedIn profile (opens in a new tab)',
         'aria-github': 'GitHub profile (opens in a new tab)',
 
+        'eyebrow-2': 'Portfolio',
+        'eyebrow-1': 'Background',
+        'eyebrow-4': "Let's talk",
         'title-2': 'Featured Projects',
         'description-2': 'Technical challenges that apply the technologies learned.',
         'card-hyper': 'Hyperbaric oxygen therapy service',
@@ -160,19 +168,104 @@ const translations = {
         'note-4': 'I will reply within 48 hours.',
         'rights': 'All rights reserved',
 
-        'lang-btn': 'ES',
-        'lang-aria': 'Cambiar a español',
+        'lang-label': 'Language',
         'theme-to-light': 'Switch to light mode',
         'theme-to-dark': 'Switch to dark mode',
+        'menu-open': 'Open menu',
+        'menu-close': 'Close menu',
+        'nav-home': 'Go to top',
+    },
+    pt: {
+        'skip': 'Pular para o conteúdo',
+        'nav-label': 'Navegação principal',
+        'nav-1': 'Perfil',
+        'nav-2': 'Projetos',
+        'nav-3': 'Formação',
+        'nav-4': 'Contato',
+        'pic-alt': 'Foto de perfil de Daniel Herrera',
+        'tag-text': 'Em busca de novos desafios! 🚀',
+        'hi': 'Olá! Meu nome é',
+        'about': 'Desenvolvedor full-stack formado no curso Técnico Universitário em Programação da Universidade Tecnológica Nacional (UTN). Tenho experiência em projetos profissionais, pessoais e acadêmicos, trabalhando com Java e Spring no backend, bancos de dados, Angular e TypeScript. Projeto e desenvolvo sites cobrindo todo o processo: da concepção e do design até a implementação e a publicação.',
+        'cv': 'Baixar CV',
+        'aria-email': 'Enviar e-mail',
+        'aria-linkedin': 'Perfil do LinkedIn (abre em uma nova aba)',
+        'aria-github': 'Perfil do GitHub (abre em uma nova aba)',
+
+        'eyebrow-2': 'Portfólio',
+        'eyebrow-1': 'Trajetória',
+        'eyebrow-4': 'Vamos conversar',
+        'title-2': 'Projetos em Destaque',
+        'description-2': 'Desafios técnicos que aplicam as tecnologias aprendidas.',
+        'card-hyper': 'Serviço de oxigenoterapia hiperbárica',
+        'card-importech': 'Loja online de tecnologia',
+        'card-reparapp': 'Portal de solicitações de serviços',
+        'card-italina': 'Loja online de e-commerce',
+        'card-petfinder': 'Portal de busca de animais de estimação',
+        'card-encriptador': 'Decodificador de texto',
+        'alt-home': 'Captura: início',
+        'alt-services': 'Captura: serviços',
+        'alt-catalog': 'Captura: catálogo',
+        'alt-product': 'Captura: produto',
+        'alt-login': 'Captura: login',
+        'alt-details': 'Captura: detalhes',
+        'alt-cart': 'Captura: carrinho',
+
+        'title-1': 'Formação Acadêmica',
+        'description-1': 'Experiência adquirida por meio de trajetórias acadêmicas.',
+        'edu-utn': 'Técnico Universitário em Programação',
+        'edu-alura': 'Desenvolvedor Backend em Java',
+        'edu-egg': 'Programação Full Stack',
+        'edu-nicsan': 'Desenvolvimento Web Full Stack em JavaScript',
+        'edu-ui': 'Banco de dados com SQL Server',
+        'edu-eest': 'Técnico em Informática Pessoal e Profissional',
+        'date-2026-02': 'Fevereiro 2026',
+        'date-2023-11': 'Novembro 2023',
+        'date-2023-09': 'Setembro 2023',
+        'date-2023-06': 'Junho 2023',
+        'date-2023-04': 'Abril 2023',
+        'date-2020-02': 'Fevereiro 2020',
+        'en-curso': 'Concluído (Certificado em andamento)',
+        'cert': 'Ver certificado',
+
+        'title-4': 'Informações e Contato',
+        'description-4': 'Todos os meios de contato disponíveis.',
+        'tag-4': 'Disponível para novos projetos',
+        'subtitle-4': 'Vamos criar algo',
+        'sub-subtitle-4': 'juntos',
+        'text-4': 'Tem um projeto web ou uma proposta? Me escreva e eu respondo o quanto antes.',
+        'ubication-4': 'Localização',
+        'name-4': 'Nome',
+        'msg-4': 'Mensagem',
+        'ph-name': 'Seu nome',
+        'ph-email': 'seu@email.com',
+        'ph-message': 'Conte como posso ajudar...',
+        'submit-4': 'Enviar mensagem',
+        'note-4': 'Respondo em até 48 horas.',
+        'rights': 'Todos os direitos reservados',
+
+        'lang-label': 'Idioma',
+        'theme-to-light': 'Ativar modo claro',
+        'theme-to-dark': 'Ativar modo escuro',
+        'menu-open': 'Abrir menu',
+        'menu-close': 'Fechar menu',
+        'nav-home': 'Ir para o início',
     },
 };
 
 const btnLanguage = document.getElementById('btn-language');
+const langOptions = [...document.querySelectorAll('.lang-option')];
 const btnTheme = document.getElementById('btn-theme');
 
 // Idioma inicial: el elegido antes, si no el del navegador.
-let currentLang = storage.get('lang')
-    || (navigator.language && navigator.language.toLowerCase().startsWith('es') ? 'es' : 'en');
+// Idioma inicial: el elegido antes, si no el del navegador (es / pt / en).
+function detectLanguage() {
+    const nav = (navigator.language || '').toLowerCase();
+    if (nav.startsWith('es')) return 'es';
+    if (nav.startsWith('pt')) return 'pt';
+    return 'en';
+}
+
+let currentLang = storage.get('lang') || detectLanguage();
 if (!translations[currentLang]) currentLang = 'es';
 
 function applyLanguage(lang) {
@@ -191,18 +284,81 @@ function applyLanguage(lang) {
         });
     });
 
-    document.getElementById('in-language').textContent = dict['lang-btn'];
-    btnLanguage.setAttribute('aria-label', dict['lang-aria']);
+    // Selector de idioma: marca la opción elegida y pone su bandera en el botón.
+    const current = document.querySelector(`.lang-option[data-lang="${lang}"]`);
+    langOptions.forEach((op) => op.setAttribute('aria-checked', String(op === current)));
+    btnLanguage.dataset.current = lang;
+    const langLabel = `${dict['lang-label']}: ${current.getAttribute('aria-label')}`;
+    btnLanguage.setAttribute('aria-label', langLabel);
+    btnLanguage.title = langLabel;
 
     // Accesibilidad y SEO: deja el atributo lang del documento al día.
     document.documentElement.lang = lang;
     updateThemeButton();
+    updateMenuButton();
 }
 
-btnLanguage.addEventListener('click', () => {
-    currentLang = currentLang === 'en' ? 'es' : 'en';
-    storage.set('lang', currentLang);
-    applyLanguage(currentLang);
+/* ---------- Lista desplegable de idiomas ---------- */
+const langPicker = document.querySelector('.lang-picker');
+
+function setLangMenu(open, focusOption = false) {
+    langPicker.classList.toggle('is-open', open);
+    btnLanguage.setAttribute('aria-expanded', String(open));
+    if (open) {
+        setMenu(false); // si estaba abierto el menú hamburguesa, se cierra
+        if (focusOption) {
+            const checked = langOptions.find((op) => op.getAttribute('aria-checked') === 'true');
+            (checked || langOptions[0]).focus();
+        }
+    }
+}
+
+function closeLangMenuAndReturn() {
+    setLangMenu(false);
+    btnLanguage.focus();
+}
+
+btnLanguage.addEventListener('click', (e) => {
+    // e.detail === 0 cuando se activa con teclado: ahí se enfoca la opción
+    setLangMenu(!langPicker.classList.contains('is-open'), e.detail === 0);
+});
+
+// Flecha abajo sobre la bandera también abre la lista
+btnLanguage.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        setLangMenu(true, true);
+    }
+});
+
+langOptions.forEach((op, i) => {
+    op.addEventListener('click', () => {
+        const lang = op.dataset.lang;
+        if (lang !== currentLang) {
+            currentLang = lang;
+            storage.set('lang', lang);
+            applyLanguage(lang);
+        }
+        closeLangMenuAndReturn();
+    });
+
+    // Navegación con teclado dentro de la lista
+    op.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            const step = e.key === 'ArrowDown' ? 1 : -1;
+            langOptions[(i + step + langOptions.length) % langOptions.length].focus();
+        } else if (e.key === 'Escape') {
+            closeLangMenuAndReturn();
+        } else if (e.key === 'Tab') {
+            setLangMenu(false);
+        }
+    });
+});
+
+// Se cierra al tocar fuera del selector
+document.addEventListener('click', (e) => {
+    if (!langPicker.contains(e.target)) setLangMenu(false);
 });
 
 /* =========================================================
@@ -213,13 +369,12 @@ btnLanguage.addEventListener('click', () => {
 const root = document.documentElement;
 
 function updateThemeButton() {
+    // El sol y la luna se intercambian por CSS (.light-mode);
+    // acá solo se actualiza el texto para lectores de pantalla.
     const isLight = root.classList.contains('light-mode');
-    const icon = btnTheme.querySelector('i');
-    icon.className = isLight ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
-    btnTheme.setAttribute(
-        'aria-label',
-        translations[currentLang][isLight ? 'theme-to-dark' : 'theme-to-light']
-    );
+    const label = translations[currentLang][isLight ? 'theme-to-dark' : 'theme-to-light'];
+    btnTheme.setAttribute('aria-label', label);
+    btnTheme.title = label;
 }
 
 btnTheme.addEventListener('click', () => {
@@ -229,19 +384,108 @@ btnTheme.addEventListener('click', () => {
     updateThemeButton();
 });
 
+/* =========================================================
+   MENÚ: hamburguesa, barra al hacer scroll y sección activa
+   ========================================================= */
+const nav = document.querySelector('.nav');
+const navToggle = document.getElementById('nav-toggle');
+const navLinks = document.querySelectorAll('.nav-menu a');
+
+function updateMenuButton() {
+    const isOpen = nav.classList.contains('is-open');
+    navToggle.setAttribute('aria-expanded', String(isOpen));
+    navToggle.setAttribute('aria-label', translations[currentLang][isOpen ? 'menu-close' : 'menu-open']);
+}
+
+function setMenu(open) {
+    nav.classList.toggle('is-open', open);
+    updateMenuButton();
+}
+
+navToggle.addEventListener('click', () => {
+    const open = !nav.classList.contains('is-open');
+    if (open) setLangMenu(false);
+    setMenu(open);
+});
+
+// Se cierra al elegir una sección, al tocar afuera o con Escape.
+navLinks.forEach((link) => link.addEventListener('click', () => setMenu(false)));
+
+document.addEventListener('click', (e) => {
+    if (nav.classList.contains('is-open') && !nav.contains(e.target)) setMenu(false);
+});
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+        setMenu(false);
+        navToggle.focus();
+    }
+});
+
+// Si se agranda la ventana con el menú abierto, se resetea.
+window.matchMedia('(min-width: 768px)').addEventListener('change', (e) => {
+    if (e.matches) setMenu(false);
+});
+
+// La barra se marca un poco más cuando ya no estás arriba del todo.
+const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 8);
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+// Resalta en el menú la sección que se está viendo.
+if ('IntersectionObserver' in window) {
+    const linkFor = (id) => document.querySelector(`.nav-menu a[href="#${id}"]`);
+    const spy = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            navLinks.forEach((a) => {
+                a.classList.remove('is-active');
+                a.removeAttribute('aria-current');
+            });
+            const link = linkFor(entry.target.id);
+            if (link) {
+                link.classList.add('is-active');
+                link.setAttribute('aria-current', 'true');
+            }
+        });
+    }, { rootMargin: '-45% 0px -50% 0px' }); // franja en el medio de la pantalla
+
+    document.querySelectorAll('#perfil, .container-field').forEach((s) => spy.observe(s));
+}
+
 /* ============= ACTUALIZAR AÑO FOOTER ============================= */
 document.getElementById('year').textContent = new Date().getFullYear();
 
 // Inicializa la página (textos, botón de idioma y de tema).
 applyLanguage(currentLang);
 
+// Si la persona pidió menos movimiento en su sistema, no animamos.
+const prefersReducedMotion =
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* =========================================================
+   ENCABEZADOS DE SECCIÓN: animación al entrar en pantalla
+   ========================================================= */
+const sectionHeads = document.querySelectorAll('.section-head');
+
+if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    sectionHeads.forEach((head) => head.classList.add('is-visible'));
+} else {
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target); // se anima una sola vez
+            }
+        });
+    }, { threshold: 0.4 });
+
+    sectionHeads.forEach((head) => observer.observe(head));
+}
+
 /* =========================================================
    CARRUSEL DE CAPTURAS EN HOVER
    ========================================================= */
-
-// Si la persona pidió menos movimiento en su sistema, no rotamos.
-const prefersReducedMotion =
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 document.querySelectorAll('.card-web').forEach((card) => {
     const imgs = card.querySelectorAll('.card-gallery img');
