@@ -594,62 +594,144 @@ textarea {
     margin: 0.25rem 0 0.75rem 0;
 }
 
+/* --- Botones del hero: CV + redes --- */
 .head-right .head-right-items {
     display: flex;
-    justify-content: left;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 18px;
+    margin-top: 8px;
 }
 
+/* Botón principal "Descargar CV": píldora con degradé, ícono en círculo y etiqueta PDF */
 .head-right .head-right-item-cv {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 12px;
+    height: 48px;
+    padding: 0 8px 0 6px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--color-main), #0066cc);
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 600;
     white-space: nowrap;
     text-decoration: none;
-    justify-content: center;
-    align-content: center;
-    color: var(--color-text);
-    padding: 0.1rem 2rem;
-    margin: 0.25rem 0.25rem;
-    border-radius: 2rem;
-    border: var(--color-text) solid 1px;
-    font-size: 1rem;
+    box-shadow: 0 10px 24px -12px var(--color-main);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
 
-    transition: all 0.5s;
+.head-right .head-right-item-cv .cv-icon {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    font-size: 0.9rem;
+}
+
+.head-right .head-right-item-cv .cv-badge {
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
 }
 
 .head-right .head-right-item-cv:hover {
-    color: var(--color-main);
-    border: var(--color-main) solid 1px;
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow: 0 16px 32px -12px var(--color-main);
 }
 
+.head-right .head-right-item-cv:hover .cv-icon i {
+    animation: cvBounce 0.9s ease infinite;
+}
+
+.head-right .head-right-item-cv:active {
+    transform: translateY(0);
+}
+
+.head-right .head-right-item-cv:focus-visible,
+.head-right .head-right-subitem:focus-visible {
+    outline: 2px solid var(--color-main);
+    outline-offset: 3px;
+}
+
+@keyframes cvBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(3px);
+    }
+}
+
+/* Redes: separador fino + botones cuadrados redondeados con el color de cada marca */
 .head-right .head-right-subitems {
-    color: var(--color-text);
-    margin: 0.25rem 0 0 2.5rem;
-    padding: 0 2.5rem;
-    border-left: var(--color-text) solid 1px;
     display: flex;
     align-items: center;
-    justify-content: center;
+    gap: 10px;
+}
+
+.head-right .head-right-subitems::before {
+    content: "";
+    width: 1px;
+    height: 28px;
+    margin-right: 8px;
+    background: var(--color-border-strong);
 }
 
 .head-right .head-right-subitem {
-    text-decoration: none;
-    margin: 0.5rem;
-    padding: 0.15rem 0.6rem 0 0.6rem;
-
-    border-radius: 25%;
-    background-color: var(--color-secondary);
+    --brand: var(--color-main);
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 14px;
+    background-color: var(--color-surface);
     color: var(--color-text);
+    font-size: 18px;
+    text-decoration: none;
+    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease,
+        color 0.2s ease, box-shadow 0.2s ease;
+}
 
-    font-size: 1.5rem;
-    text-align: center;
-    align-content: center;
+.head-right .head-right-subitem.is-linkedin {
+    --brand: #0a66c2;
+}
 
-    transition: all 0.5s;
+.head-right .head-right-subitem.is-github {
+    --brand: #6e5494;
 }
 
 .head-right .head-right-subitem:hover {
-    background-color: var(--color-main);
+    transform: translateY(-3px);
+    background-color: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+    box-shadow: 0 12px 24px -12px var(--brand);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .head-right .head-right-item-cv,
+    .head-right .head-right-subitem {
+        transition: none;
+    }
+
+    .head-right .head-right-item-cv:hover,
+    .head-right .head-right-subitem:hover {
+        transform: none;
+    }
+
+    .head-right .head-right-item-cv:hover .cv-icon i {
+        animation: none;
+    }
 }
 
 /* ___________________________ BODY ___________________________ */
@@ -1385,20 +1467,7 @@ a.contact-method:focus-visible {
 
     /* CABECERA: botones del hero alineados a la derecha */
     .head-right .head-right-items {
-        justify-content: right;
-        flex-wrap: wrap;
-    }
-
-    .head-right .head-right-items .head-right-item-cv {
-        margin: 0.25rem 0.5rem;
-    }
-
-    .head-right .head-right-items .head-right-subitems {
-        flex-wrap: wrap;
-        justify-content: end;
-        border: none;
-        padding: 0;
-        margin: 0.25rem;
+        justify-content: flex-end;
     }
 
     /* LINEA DE TIEMPO: una sola columna con la línea a la izquierda */
@@ -1542,6 +1611,11 @@ a.contact-method:focus-visible {
         margin-top: 0;
     }
 
+    /* las redes bajan a otra línea: el separador vertical sobra */
+    .head-right .head-right-subitems::before {
+        display: none;
+    }
+
     /* ENCABEZADO DE SECCIÓN: número más chico */
     .section-head {
         column-gap: 0.9rem;
@@ -1612,12 +1686,5 @@ a.contact-method:focus-visible {
     .head-left .border-pic {
         margin-top: 5vh;
     }
-
-    .head-right .head-right-item-cv {
-        padding: 0.1em 2em;
-        margin: 0.25em 0.25em;
-        font-size: 1rem;
-    }
-
 
 }
