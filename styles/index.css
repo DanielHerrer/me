@@ -1,23 +1,8 @@
-/* 
-Cambiar algunas tipografías.
-●Centrar algunos elementos.
-●Agregar contenido en forma de listas
-●Cambiar de color letras y fondos 
-*/
-
-/*
-  font-family: 'Bebas Neue', sans-serif;
-  font-family: 'Red Hat Display', sans-serif; 
-*/
-
 :root {
     --font-title: 'Bebas Neue', sans-serif;
-    --font-subtitle: none;
     --font-text: 'Red Hat Display', sans-serif;
     --color-primary: rgba(10, 3, 36, 1);
     --color-secondary: #2c3342;
-    --color-tertiary: #0077ff5b;
-    --color-white: #fff;
     --color-surface: rgba(255, 255, 255, 0.04);
     --color-gradient: linear-gradient(to right,
             rgb(69, 96, 155),
@@ -31,14 +16,11 @@ Cambiar algunas tipografías.
     --color-border-strong: rgba(255, 255, 255, 0.18);
     --size-font-s: 1rem;
     --size-font-m: 1.5rem;
-    --size-font-l: 4.7rem;
 }
 
 .light-mode {
     --color-primary: #ffffff;
     --color-secondary: #96c3f7;
-    --color-tertiary: rgb(55, 73, 131);
-    --color-white: #fff;
     --color-surface: #ffffff;
     --color-gradient: linear-gradient(to right,
             rgb(138, 169, 236),
@@ -52,14 +34,82 @@ Cambiar algunas tipografías.
     --color-border-strong: rgba(0, 0, 0, 0.16);
 }
 
+/* BASE (antes la ponía Bootstrap) _________________________________ */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 * {
     font-family: var(--font-text);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    :root {
+        scroll-behavior: smooth;
+    }
 }
 
 body {
     width: 100%;
     margin: 0;
     padding: 0;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #212529;
+    background-color: var(--color-primary);
+    -webkit-text-size-adjust: 100%;
+}
+
+h1,
+h2,
+h3 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+p {
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+figure {
+    margin: 0 0 1rem;
+}
+
+img {
+    vertical-align: middle;
+    /* los width/height del HTML reservan espacio, pero la altura sigue al ancho */
+    height: auto;
+}
+
+button,
+input,
+textarea {
+    margin: 0;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+}
+
+/* Enlace "saltar al contenido": oculto hasta que recibe foco */
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -100px;
+    z-index: 100;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    background: var(--color-main);
+    color: #fff;
+    text-decoration: none;
+}
+
+.skip-link:focus {
+    top: 1rem;
 }
 
 .container-main {
@@ -68,7 +118,7 @@ body {
     padding: 4vh 10vw;
     display: block;
     background-color: var(--color-primary);
-    transition: all 0.3s ease;
+    transition: background-color 0.3s ease;
 }
 
 /* NAVEGADOR _________________________________________________________________ */
@@ -256,6 +306,7 @@ body {
 }
 
 .head-left .tag .tag-inner .circle {
+    display: block;
     width: 10px;
     height: 10px;
     background-color: #00b819;
@@ -264,6 +315,7 @@ body {
 }
 
 .head-left .tag .tag-inner .circle .circleShine {
+    display: block;
     width: 10px;
     height: 10px;
     background-color: #00b819;
@@ -361,6 +413,10 @@ body {
 }
 
 .head-right .head-right-item-cv {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
     text-decoration: none;
     justify-content: center;
     align-content: center;
@@ -390,6 +446,7 @@ body {
 }
 
 .head-right .head-right-subitem {
+    text-decoration: none;
     margin: 0.5rem;
     padding: 0.15rem 0.6rem 0 0.6rem;
 
@@ -434,7 +491,7 @@ body {
 
 .container-body .container-field .field .field-about {
     color: var(--color-text);
-    padding: 3vh 1.5vw 1vh 15vw;
+    padding: 3vh 1.5vw 1vh max(15vw, 12rem);
     border-radius: 2.25rem 2.25rem 0.5rem 0.5rem;
     text-align: left;
     background: var(--color-gradient);
@@ -682,8 +739,8 @@ body {
     /*opacity: 0.25;*/
 }
 
-.timeline-content .academy {
-    margin-top: 0;
+.timeline-content .estado {
+    color: rgb(0, 132, 255);
 }
 
 .timeline-item.left .timeline-content {
@@ -829,13 +886,19 @@ body {
 
 .contact-heading {
     font-family: "Bebas Neue", sans-serif;
+    font-weight: 400;
     font-size: clamp(2rem, 4vw, 2.8rem);
     line-height: 1.02;
     letter-spacing: 0.5px;
     margin: 0;
 }
 
-.contact-heading #sub-subtitle-4 {
+/* los <span> internos heredan Bebas (si no, la regla `*` les pone Red Hat) */
+.contact-heading span {
+    font-family: inherit;
+}
+
+.contact-heading .contact-heading-accent {
     color: var(--c-accent);
 }
 
@@ -867,8 +930,12 @@ body {
     transition: border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
 }
 
-.contact-method:hover,
-.contact-method:focus-visible {
+.contact-method-static {
+    cursor: default;
+}
+
+a.contact-method:hover,
+a.contact-method:focus-visible {
     border-color: var(--c-accent);
     background: rgba(0, 132, 255, 0.08);
     transform: translateX(3px);
@@ -936,7 +1003,8 @@ body {
 
 .contact-field input::placeholder,
 .contact-field textarea::placeholder {
-    color: rgba(159, 176, 195, 0.55);
+    color: var(--c-text-dim);
+    opacity: 0.7;
 }
 
 .contact-field input:focus,
@@ -1025,18 +1093,70 @@ body {
 /* RESPONSIVE CSS
 ------------------------------------------------------------------------------------------------------------------------ */
 
-/* minimo (min-width: 320px) and (max-width: 360px) */
-@media (max-width: 575px) {
+/* Tablets y celulares (hasta 991px): lo que comparten todos los tamaños chicos */
+@media (max-width: 991px) {
 
-    .container-main {
-        padding: 2vh 3vw;
+    /* CABECERA: botones del hero alineados a la derecha */
+    .head-right .head-right-items {
+        justify-content: right;
+        flex-wrap: wrap;
     }
 
-    /* NAVEGADOR _________________________________ */
+    .head-right .head-right-items .head-right-item-cv {
+        margin: 0.25rem 0.5rem;
+    }
+
+    .head-right .head-right-items .head-right-subitems {
+        flex-wrap: wrap;
+        justify-content: end;
+        border: none;
+        padding: 0;
+        margin: 0.25rem;
+    }
+
+    /* LINEA DE TIEMPO: una sola columna con la línea a la izquierda */
+    .timeline::after,
+    .timeline::before {
+        left: 25px;
+    }
+
+    .timeline-item {
+        width: 100%;
+        padding-left: 60px;
+        padding-right: 25px;
+    }
+
+    .timeline-item.left,
+    .timeline-item.right {
+        left: 0;
+        text-align: left;
+    }
+
+    .timeline-item.left .timeline-content,
+    .timeline-item.right .timeline-content {
+        margin: 0 0 1rem 40px;
+    }
+
+    .timeline-item.left .timeline-img,
+    .timeline-item.right .timeline-img {
+        left: 0;
+    }
+
+    /* PROYECTOS: dos cards por fila */
+    .card-web {
+        width: 45%;
+        border-radius: 8px;
+        padding-top: 15px;
+    }
+}
+
+/* Celulares (hasta 767px) */
+@media (max-width: 767px) {
+
+    /* NAVEGADOR */
     .nav {
         flex-wrap: wrap-reverse;
         justify-content: end;
-        /* flex-wrap: wrap-reverse; */
     }
 
     .nav .nav-menu {
@@ -1052,7 +1172,41 @@ body {
         padding: 0.5rem 1rem;
     }
 
-    /* CABECERAS _________________________________ */
+    /* TÍTULOS DE SECCIÓN */
+    .container-body .container-field .field .field-about .field-title,
+    .container-body .container-field .field .field-about .field-description {
+        margin-bottom: 0;
+    }
+
+    /* PROYECTOS: una card por fila */
+    .card-web {
+        width: 90%;
+    }
+
+    /* CONTACTO: una sola columna */
+    .contact {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+    }
+
+    .contact-aside,
+    .contact-form {
+        padding: 2rem 1.5rem;
+    }
+
+    .contact-methods {
+        margin-top: 0.5rem;
+    }
+}
+
+/* Celulares chicos (hasta 575px) */
+@media (max-width: 575px) {
+
+    .container-main {
+        padding: 2vh 3vw;
+    }
+
+    /* CABECERA: foto arriba, texto abajo */
     .head {
         display: block;
     }
@@ -1060,7 +1214,6 @@ body {
     .head-left {
         margin-top: 2vh;
         width: 100%;
-
         align-items: start;
     }
 
@@ -1081,29 +1234,9 @@ body {
 
     .head-right .head-right-name {
         margin-top: 0;
-        line-height: 4rem;
     }
 
-    .head-right .head-right-items {
-        /* display: block; */
-        justify-content: right;
-        flex-wrap: wrap;
-
-    }
-
-    .head-right .head-right-items .head-right-item-cv {
-        margin: 0.25rem 0.5rem;
-    }
-
-    .head-right .head-right-items .head-right-subitems {
-        flex-wrap: wrap;
-        justify-content: end;
-        border: none;
-        padding: 0;
-        margin: 0.25rem;
-    }
-
-    /* ITEMS BODY _________________________________ */
+    /* TÍTULOS DE SECCIÓN */
     .container-body .container-field .field .img-field {
         margin: -1rem 0 0 1.1rem;
         width: 8rem;
@@ -1112,113 +1245,38 @@ body {
     .container-body .container-field .field .field-about {
         text-align: end;
         padding: 3vh 10vw 1vh 1.5vw;
-        /* font-weight: lighter; */
     }
 
     .container-body .container-field .field .field-about .field-title {
-        font-size: var(--size-font-m);
-        margin-bottom: 0;
         margin-left: 40vw;
     }
 
-    .container-body .container-field .field .field-about .field-description {
-        font-size: var(--size-font-s);
-        margin-bottom: 0;
-    }
-
-    /* LINEA DE TIEMPO APRENDIZAJE _____________________ */
-    .timeline::after {
-        left: 25px;
-    }
-
-    .timeline::before {
-        left: 25px;
-    }
-
+    /* LINEA DE TIEMPO */
     .timeline-item {
-        width: 100%;
         padding-left: 40px;
         padding-right: 10px;
     }
-
-    .timeline-item.left,
-    .timeline-item.right {
-        left: 0;
-        text-align: left;
-    }
-
-    .timeline-item.left .timeline-content,
-    .timeline-item.right .timeline-content {
-        margin: 0 0 1rem 40px;
-    }
-
-    .timeline-item.left .timeline-img,
-    .timeline-item.right .timeline-img {
-        left: 0;
-    }
-
-    /* PROYECTOS _________________________________________________________*/
-    .container-body .container-field .field .field-content-web {
-        margin: 5vh 3vw 3vh 3vw;
-        font-size: var(--size-font-s);
-    }
-
-    .container-body .container-field .field .field-content-web .card-web {
-        width: 90%;
-        border-radius: 8px;
-        margin: 10px 10px;
-        padding-top: 15px;
-    }
-
-    /* CONTACTO ____________________________________*/
-    .contact {
-        grid-template-columns: 1fr;
-        max-width: 480px;
-    }
-
-    .contact-aside {
-        padding: 2rem 1.5rem;
-    }
-
-    .contact-form {
-        padding: 2rem 1.5rem;
-    }
-
-    .contact-methods {
-        margin-top: 0.5rem;
-    }
-
 }
 
-/* ______________________________________________________________________________________________ */
+/* Celulares grandes (576px a 767px) */
 @media (min-width: 576px) and (max-width: 767px) {
 
-    /* CABECERA ______________________________________ */
+    .nav {
+        gap: 3em;
+    }
+
+    /* CABECERA: foto y texto lado a lado */
     .head {
-        width: 100%;
-        margin: 0;
-        padding: 0;
-        display: flex;
-        justify-content: center;
-        align-items: center;
         gap: 1em;
     }
 
     .head-left {
-        width: 38%;
-        text-align: center;
         margin: -12.5em 0 0 0;
-        padding: 0;
-        position: relative;
-
         align-items: start;
     }
 
     .head-left .border-pic {
-        border: 2px solid var(--color-main);
         width: 90%;
-        display: inline-block;
-        /* margin-top: 5vh; */
     }
 
     .head-left .tag {
@@ -1227,48 +1285,7 @@ body {
         margin: 1rem 0 0 0;
     }
 
-    .head-right .head-right-items {
-        /* display: block; */
-        justify-content: right;
-        flex-wrap: wrap;
-
-    }
-
-    .head-right .head-right-items .head-right-item-cv {
-        margin: 0.25rem 0.5rem;
-    }
-
-    .head-right .head-right-items .head-right-subitems {
-        flex-wrap: wrap;
-        justify-content: end;
-        border: none;
-        padding: 0;
-        margin: 0.25rem;
-    }
-
-    /* NAVEGADOR _________________________________ */
-    .nav {
-        justify-content: end;
-        flex-wrap: wrap-reverse;
-        gap: 3em;
-    }
-
-    .nav .nav-menu {
-        gap: 0.75rem;
-        margin-right: 0.5rem;
-        /* width: 100%; */
-    }
-
-    .nav .nav-btns {
-        margin-bottom: 0.75rem;
-        /* width: 100%; */
-    }
-
-    .nav .nav-btns .nav-btn {
-        padding: 0.5rem 1rem;
-    }
-
-    /* ITEM APRENDIZAJE - PROYECTOS - CONTACTO */
+    /* TÍTULOS DE SECCIÓN */
     .container-body .container-field .field .img-field {
         margin: -1.5rem 0 0 1.1rem;
         width: 9.25rem;
@@ -1277,111 +1294,23 @@ body {
     .container-body .container-field .field .field-about {
         text-align: end;
         padding: 3vh 10vw 2vh 30vw;
-        /* font-weight: lighter; */
     }
-
-    .container-body .container-field .field .field-about .field-title {
-        font-size: var(--size-font-m);
-        margin-bottom: 0;
-    }
-
-    .container-body .container-field .field .field-about .field-description {
-        font-size: var(--size-font-s);
-        margin-bottom: 0;
-    }
-
-    /* LINEA DE TIEMPO APRENDIZAJE _____________________ */
-    .timeline::after {
-        left: 25px;
-    }
-
-    .timeline::before {
-        left: 25px;
-    }
-
-    .timeline-item {
-        width: 100%;
-        padding-left: 60px;
-        padding-right: 25px;
-    }
-
-    .timeline-item.left,
-    .timeline-item.right {
-        left: 0;
-        text-align: left;
-    }
-
-    .timeline-item.left .timeline-content,
-    .timeline-item.right .timeline-content {
-        margin: 0 0 1rem 40px;
-    }
-
-    .timeline-item.left .timeline-img,
-    .timeline-item.right .timeline-img {
-        left: 0;
-    }
-
-    /* PROYECTOS _________________________________________________________*/
-    .container-body .container-field .field .field-content-web {
-        margin: 5vh 3vw 3vh 3vw;
-        font-size: var(--size-font-s);
-    }
-
-    .container-body .container-field .field .field-content-web .card-web {
-        width: 90%;
-        border-radius: 8px;
-        margin: 10px 10px;
-        padding-top: 15px;
-    }
-
-    /* CONTACTO ____________________________________*/
-    .contact {
-        grid-template-columns: 1fr;
-        max-width: 480px;
-    }
-
-    .contact-aside {
-        padding: 2rem 1.5rem;
-    }
-
-    .contact-form {
-        padding: 2rem 1.5rem;
-    }
-
-    .contact-methods {
-        margin-top: 0.5rem;
-    }
-
 }
 
+/* Tablets (768px a 991px) */
 @media (min-width: 768px) and (max-width: 991px) {
-    /* Estilos para tablets grandes */
 
-    /* CABECERA ______________________________________ */
+    /* CABECERA */
     .head {
-        width: 100%;
-        margin: 0;
-        padding: 0;
-        display: flex;
-        justify-content: center;
-        align-items: center;
         gap: 2em;
     }
 
     .head-left {
-        width: 38%;
-        text-align: center;
         margin: -5em 0 0 0;
-        padding: 0;
-        position: relative;
-
     }
 
     .head-left .border-pic {
-        border: 2px solid var(--color-main);
         width: 90%;
-        display: inline-block;
-        /* margin-top: 5vh; */
     }
 
     .head-left .tag {
@@ -1389,26 +1318,7 @@ body {
         margin: 1.5em 0 0 0;
     }
 
-    .head-right .head-right-items {
-        /* display: block; */
-        justify-content: right;
-        flex-wrap: wrap;
-
-    }
-
-    .head-right .head-right-items .head-right-item-cv {
-        margin: 0.25rem 0.5rem;
-    }
-
-    .head-right .head-right-items .head-right-subitems {
-        flex-wrap: wrap;
-        justify-content: end;
-        border: none;
-        padding: 0;
-        margin: 0.25rem;
-    }
-
-    /* ITEMS APRENDIZAJE - PROYECTOS - CONTACTO */
+    /* TÍTULOS DE SECCIÓN */
     .container-body .container-field .field .img-field {
         margin: -0.5rem 0 0 1.1rem;
         width: 10.5rem;
@@ -1417,52 +1327,6 @@ body {
     .container-body .container-field .field .field-about {
         text-align: end;
         padding: 3vh 10vw 2vh 25vw;
-        /* font-weight: lighter; */
-    }
-
-
-    /* LINEA DE TIEMPO APRENDIZAJE _____________________ */
-    .timeline::after {
-        left: 25px;
-    }
-
-    .timeline::before {
-        left: 25px;
-    }
-
-    .timeline-item {
-        width: 100%;
-        padding-left: 60px;
-        padding-right: 25px;
-    }
-
-    .timeline-item.left,
-    .timeline-item.right {
-        left: 0;
-        text-align: left;
-    }
-
-    .timeline-item.left .timeline-content,
-    .timeline-item.right .timeline-content {
-        margin: 0 0 1rem 40px;
-    }
-
-    .timeline-item.left .timeline-img,
-    .timeline-item.right .timeline-img {
-        left: 0;
-    }
-
-    /* PROYECTOS _________________________________________________________*/
-    .container-body .container-field .field .field-content-web {
-        margin: 5vh 3vw 3vh 3vw;
-        font-size: var(--size-font-s);
-    }
-
-    .container-body .container-field .field .field-content-web .card-web {
-        width: 45%;
-        border-radius: 8px;
-        margin: 10px 10px;
-        padding-top: 15px;
     }
 }
 

@@ -3,7 +3,6 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- SEO básico -->
@@ -12,16 +11,31 @@
         content="Portfolio de Daniel Herrera · Java Developer. Proyectos con Java, Spring, bases de datos y frontend (HTML, CSS, JS). Disponible para nuevos desafíos.">
     <link rel="canonical" href="https://danielherrer.github.io/" />
 
-    <!-- Open Graph / Twitter (opcional pero útil) -->
+    <!-- Open Graph / Twitter -->
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://danielherrer.github.io/">
     <meta property="og:title" content="Daniel Herrera · Portfolio">
     <meta property="og:description" content="Java Developer · Proyectos con Java, Spring, SQL, HTML, CSS y JS.">
-    <meta property="og:image" content="https://danielherrer.github.io/imgs/pic_me.jpg">
+    <meta property="og:image" content="https://danielherrer.github.io/imgs/og_me.jpg">
     <meta property="og:locale" content="es_AR">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Daniel Herrera · Portfolio">
+    <meta name="twitter:description" content="Java Developer · Proyectos con Java, Spring, SQL, HTML, CSS y JS.">
+    <meta name="twitter:image" content="https://danielherrer.github.io/imgs/og_me.jpg">
 
-    <!-- Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
+    <!-- Tema: se aplica antes de pintar para evitar el parpadeo claro/oscuro -->
+    <script>
+        (function () {
+            var theme = null;
+            try { theme = localStorage.getItem('theme'); } catch (e) { }
+            if (!theme) {
+                theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            }
+            if (theme === 'light') document.documentElement.classList.add('light-mode');
+        })();
+    </script>
+
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
         integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA=="
@@ -33,7 +47,7 @@
         rel="stylesheet">
     <!-- CSS principal -->
     <link rel="stylesheet" href="./styles/index.css">
-    <link rel="icon" type="image/png" href="./imgs/pic_me.jpg">
+    <link rel="icon" type="image/png" href="./imgs/favicon.png">
 
     <!-- Schema.org Person -->
     <script type="application/ld+json">
@@ -42,7 +56,7 @@
       "@type": "Person",
       "name": "Daniel Herrera",
       "jobTitle": "Java Developer",
-      "image": "https://danielherrer.github.io/imgs/pic_me.jpg",
+      "image": "https://danielherrer.github.io/imgs/og_me.jpg",
       "url": "https://danielherrer.github.io/",
       "sameAs": [
         "https://linkedin.com/in/danielfrancoherrera",
@@ -54,74 +68,75 @@
 
 <body>
     <!-- Enlace de salto para accesibilidad -->
-    <a class="visually-hidden-focusable" href="#perfil">Saltar al contenido</a>
+    <a class="skip-link" href="#perfil" data-i18n="skip">Saltar al contenido</a>
 
     <main class="container-main">
         <!-- Navegación principal -->
-        <nav class="nav" role="navigation" aria-label="Navegación principal">
+        <nav class="nav" data-i18n-aria-label="nav-label" aria-label="Navegación principal">
             <ul class="nav-menu">
-                <li><a id="nav-1" href="#perfil">Perfil</a></li>
-                <li><a id="nav-2" href="#formacion">Formación</a></li>
-                <li><a id="nav-3" href="#proyectos">Proyectos</a></li>
-                <li><a id="nav-4" href="#contacto">Contacto</a></li>
+                <li><a href="#perfil" data-i18n="nav-1">Perfil</a></li>
+                <li><a href="#proyectos" data-i18n="nav-2">Proyectos</a></li>
+                <li><a href="#formacion" data-i18n="nav-3">Formación</a></li>
+                <li><a href="#contacto" data-i18n="nav-4">Contacto</a></li>
             </ul>
             <div class="nav-btns">
-                <button class="nav-btn" id="btn-language" aria-label="Cambiar idioma">
+                <button class="nav-btn" id="btn-language" type="button" aria-label="Switch to English">
                     <i class="fa-solid fa-globe" aria-hidden="true"></i>
                     <span id="in-language">EN</span>
                 </button>
-                <button class="nav-btn" id="btn-theme" aria-label="Cambiar tema">
+                <button class="nav-btn" id="btn-theme" type="button" aria-label="Activar modo claro">
                     <i class="fa-solid fa-sun" aria-hidden="true"></i>
                 </button>
             </div>
         </nav>
 
         <!-- Hero / Perfil -->
-        <header id="perfil" class="head" role="banner">
+        <header id="perfil" class="head">
             <div class="head-left">
                 <figure class="border-pic">
-                    <img class="pic" src="./imgs/pic_me.jpg" alt="Foto de Daniel Herrera">
-                    <figcaption class="visually-hidden">Foto de perfil de Daniel Herrera</figcaption>
+                    <img class="pic" src="./imgs/pic_me.webp" width="600" height="597"
+                        data-i18n-alt="pic-alt" alt="Foto de perfil de Daniel Herrera">
                 </figure>
-                <aside class="tag" aria-label="Estado laboral">
-                    <div class="tag-inner">
-                        <div class="circle" aria-hidden="true">
-                            <div class="circleShine" aria-hidden="true"></div>
-                        </div>
-                        <span id="tag-text">¡Buscando nuevos desafíos! 🚀</span>
-                    </div>
-                </aside>
+                <p class="tag">
+                    <span class="tag-inner">
+                        <span class="circle" aria-hidden="true">
+                            <span class="circleShine"></span>
+                        </span>
+                        <span data-i18n="tag-text">¡Buscando nuevos desafíos! 🚀</span>
+                    </span>
+                </p>
             </div>
 
             <div class="head-right">
-                <p id="hi" class="head-right-hi">Hola! Mi nombre es</p>
+                <p class="head-right-hi" data-i18n="hi">¡Hola! Mi nombre es</p>
                 <h1 class="head-right-name">Daniel Herrera</h1>
                 <p class="head-right-rol">Full-Stack Java Developer
                     <span class="arrow-line" aria-hidden="true"></span>
                 </p>
 
-                <p id="about" class="head-right-about">
-                    <!-- DESCRIPCION SOBRE MÍ -->
-                    ...
-                </p>
+                <p class="head-right-about" data-i18n="about">Desarrollador full-stack con formación en la
+                    Tecnicatura Universitaria en Programación (UTN). Cuento con experiencia en proyectos
+                    profesionales, personales y académicos, donde trabajé con Java y Spring en backend, bases de datos,
+                    Angular y TypeScript. Me desempeño diseñando y desarrollando sitios web, desde la conceptualización
+                    y el diseño hasta la implementación y la puesta en marcha.</p>
                 <div class="head-right-items">
-                    <a id="download-cv" href="./docs/Resume.pdf" class="head-right-item-cv" download>
+                    <a href="./docs/Resume.pdf" class="head-right-item-cv" download>
                         <i class="fa-solid fa-download" aria-hidden="true"></i>
-                        Descargar CV
+                        <span data-i18n="cv">Descargar CV</span>
                     </a>
                     <div class="head-right-subitems">
-                        <a class="head-right-subitem" href="mailto:danielherreradeveloper@gmail.com" rel="noreferrer"
-                            aria-label="Enviar email">
+                        <a class="head-right-subitem" href="mailto:danielherreradeveloper@gmail.com"
+                            data-i18n-aria-label="aria-email" aria-label="Enviar email">
                             <i class="fa-solid fa-envelope" aria-hidden="true"></i>
                         </a>
                         <a class="head-right-subitem" href="https://linkedin.com/in/danielfrancoherrera" target="_blank"
-                            rel="noopener noreferrer" aria-label="Perfil de LinkedIn"
-                            title="Se abre en una nueva pestaña">
+                            rel="noopener noreferrer" data-i18n-aria-label="aria-linkedin"
+                            aria-label="Perfil de LinkedIn (se abre en una nueva pestaña)">
                             <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
                         </a>
                         <a class="head-right-subitem" href="https://github.com/DanielHerrer" target="_blank"
-                            rel="noopener noreferrer" aria-label="Perfil de GitHub"
-                            title="Se abre en una nueva pestaña">
+                            rel="noopener noreferrer" data-i18n-aria-label="aria-github"
+                            aria-label="Perfil de GitHub (se abre en una nueva pestaña)">
                             <i class="fa-brands fa-github" aria-hidden="true"></i>
                         </a>
                     </div>
@@ -132,78 +147,88 @@
         <div class="container-body">
 
             <!-- PROYECTOS DESTACADOS -->
-            <section id="proyectos" class="container-field" role="region" aria-labelledby="title-2">
+            <section id="proyectos" class="container-field" aria-labelledby="title-2">
                 <div class="field">
-                    <img class="img-field" src="./imgs/field_3.png" alt="Ilustración proyectos">
+                    <img class="img-field" src="./imgs/field_3.webp" width="400" height="308" alt="">
                     <div class="field-about">
-                        <h2 class="field-title" id="title-2">Proyectos Destacados</h2>
-                        <p class="field-description" id="description-2">Desafíos técnicos que aplican las tecnologías
-                            aprendidas.</p>
+                        <h2 class="field-title" id="title-2" data-i18n="title-2">Proyectos Destacados</h2>
+                        <p class="field-description" data-i18n="description-2">Desafíos técnicos que aplican las
+                            tecnologías aprendidas.</p>
                     </div>
                     <div class="field-content-web">
 
-                        <a class="card-web" href="https://danielherrer.github.io/idv-hiperbarica/"
-                            target="_blank" rel="noopener noreferrer" role="article"
-                            aria-label="Hyper Instituto de la Visión">
+                        <a class="card-web" href="https://danielherrer.github.io/idv-hiperbarica/" target="_blank"
+                            rel="noopener noreferrer">
                             <div class="card-gallery">
-                                <img src="./imgs/web_hyper.jpg" alt="Hyper - Inicio" class="active">
-                                <img src="./imgs/web_hyper2.jpg" alt="Hyper - Inicio">
+                                <img src="./imgs/web_hyper.webp" width="800" height="358" loading="lazy"
+                                    data-i18n-alt="alt-home" alt="Captura: inicio" class="active">
+                                <img src="./imgs/web_hyper2.webp" width="800" height="358" loading="lazy"
+                                    data-i18n-alt="alt-services" alt="Captura: servicios">
                             </div>
                             <h3 class="card-title">Hyper · IDV</h3>
-                            <p class="card-subtitle">Servicio de oxigenoterapia hiperbárica</p>
+                            <p class="card-subtitle" data-i18n="card-hyper">Servicio de oxigenoterapia hiperbárica</p>
                         </a>
 
                         <a class="card-web" href="https://www.importechba.com.ar/" target="_blank"
-                            rel="noopener noreferrer" role="article" aria-label="Import Tech BA, tienda online">
+                            rel="noopener noreferrer">
                             <div class="card-gallery">
-                                <img src="./imgs/web_import_tech.jpg" alt="Import Tech BA — inicio" class="active">
-                                <img src="./imgs/web_import_tech2.jpg" alt="Import Tech BA — catálogo">
-                                <img src="./imgs/web_import_tech3.jpg" alt="Import Tech BA — producto">
+                                <img src="./imgs/web_import_tech.webp" width="800" height="358" loading="lazy"
+                                    data-i18n-alt="alt-home" alt="Captura: inicio" class="active">
+                                <img src="./imgs/web_import_tech2.webp" width="800" height="373" loading="lazy"
+                                    data-i18n-alt="alt-catalog" alt="Captura: catálogo">
+                                <img src="./imgs/web_import_tech3.webp" width="800" height="378" loading="lazy"
+                                    data-i18n-alt="alt-product" alt="Captura: producto">
                             </div>
                             <h3 class="card-title">Import Tech BA</h3>
-                            <p class="card-subtitle">Tienda online de tecnología</p>
+                            <p class="card-subtitle" data-i18n="card-importech">Tienda online de tecnología</p>
                         </a>
 
                         <a class="card-web" href="https://danielherrer.github.io/reparapp/" target="_blank"
-                            rel="noopener noreferrer" role="article" aria-label="ReparApp, portal de trabajo">
+                            rel="noopener noreferrer">
                             <div class="card-gallery">
-                                <img src="./imgs/web_reparapp.jpg" alt="ReparApp — inicio" class="active">
-                                <img src="./imgs/web_reparapp2.jpg" alt="ReparApp — servicios">
-                                <img src="./imgs/web_reparapp3.jpg" alt="ReparApp — login">
+                                <img src="./imgs/web_reparapp.webp" width="800" height="358" loading="lazy"
+                                    data-i18n-alt="alt-home" alt="Captura: inicio" class="active">
+                                <img src="./imgs/web_reparapp2.webp" width="800" height="376" loading="lazy"
+                                    data-i18n-alt="alt-services" alt="Captura: servicios">
+                                <img src="./imgs/web_reparapp3.webp" width="800" height="379" loading="lazy"
+                                    data-i18n-alt="alt-login" alt="Captura: inicio de sesión">
                             </div>
                             <h3 class="card-title">ReparApp</h3>
-                            <p class="card-subtitle">Portal para solicitudes de trabajo</p>
+                            <p class="card-subtitle" data-i18n="card-reparapp">Portal para solicitudes de trabajo</p>
                         </a>
 
                         <a class="card-web" href="https://danielherrer.github.io/italina/" target="_blank"
-                            rel="noopener noreferrer" role="article" aria-label="Italina Shop, tienda online">
+                            rel="noopener noreferrer">
                             <div class="card-gallery">
-                                <img src="./imgs/web_italina.jpg" alt="Italina — inicio" class="active">
-                                <img src="./imgs/web_italina2.jpg" alt="Italina — detalles">
-                                <img src="./imgs/web_italina3.jpg" alt="Italina — carrito">
+                                <img src="./imgs/web_italina.webp" width="800" height="377" loading="lazy"
+                                    data-i18n-alt="alt-home" alt="Captura: inicio" class="active">
+                                <img src="./imgs/web_italina2.webp" width="800" height="376" loading="lazy"
+                                    data-i18n-alt="alt-details" alt="Captura: detalles">
+                                <img src="./imgs/web_italina3.webp" width="800" height="378" loading="lazy"
+                                    data-i18n-alt="alt-cart" alt="Captura: carrito">
                             </div>
                             <h3 class="card-title">Italina Clothes</h3>
-                            <p class="card-subtitle">Tienda online e-commerce</p>
+                            <p class="card-subtitle" data-i18n="card-italina">Tienda online e-commerce</p>
                         </a>
 
                         <a class="card-web" href="https://danielherrer.github.io/petFinderMDP_web/index.html"
-                            target="_blank" rel="noopener noreferrer" role="article"
-                            aria-label="PetFinderMDP, portal de mascotas">
+                            target="_blank" rel="noopener noreferrer">
                             <div class="card-gallery">
-                                <img src="./imgs/web_petfindermdp.jpg" alt="PetFinderMdp — inicio" class="active">
+                                <img src="./imgs/web_petfindermdp.webp" width="800" height="358" loading="lazy"
+                                    data-i18n-alt="alt-home" alt="Captura: inicio" class="active">
                             </div>
                             <h3 class="card-title">PetFinderMDP</h3>
-                            <p class="card-subtitle">Portal de búsqueda para mascotas</p>
+                            <p class="card-subtitle" data-i18n="card-petfinder">Portal de búsqueda para mascotas</p>
                         </a>
 
                         <a class="card-web" href="https://danielherrer.github.io/encriptador-alura/" target="_blank"
-                            rel="noopener noreferrer" role="article" aria-label="Encriptador Alura, web decodificadora">
+                            rel="noopener noreferrer">
                             <div class="card-gallery">
-                                <img src="./imgs/web_encriptadoralura.jpg" alt="Encriptador Alura — inicio"
-                                    class="active">
+                                <img src="./imgs/web_encriptadoralura.webp" width="800" height="376" loading="lazy"
+                                    data-i18n-alt="alt-home" alt="Captura: inicio" class="active">
                             </div>
                             <h3 class="card-title">Encriptador Alura</h3>
-                            <p class="card-subtitle">Decodificador de texto</p>
+                            <p class="card-subtitle" data-i18n="card-encriptador">Decodificador de texto</p>
                         </a>
 
                     </div>
@@ -211,152 +236,147 @@
             </section>
 
             <!-- FORMACIÓN -->
-            <section id="formacion" class="container-field" role="region" aria-labelledby="title-1">
+            <section id="formacion" class="container-field" aria-labelledby="title-1">
                 <div class="field">
-                    <img class="img-field" src="./imgs/field_1.png" alt="Ilustración educación">
+                    <img class="img-field" src="./imgs/field_1.webp" width="400" height="308" loading="lazy"
+                        alt="">
                     <div class="field-about">
-                        <h2 class="field-title" id="title-1">Formación Académica</h2>
-                        <p class="field-description" id="description-1">Experiencia adquirida mediante trayectos de
-                            carácter académico.</p>
+                        <h2 class="field-title" id="title-1" data-i18n="title-1">Formación Académica</h2>
+                        <p class="field-description" data-i18n="description-1">Experiencia adquirida mediante
+                            trayectos de carácter académico.</p>
                     </div>
                     <div class="field-content">
-                        <div class="timeline" aria-label="Línea de tiempo de formación">
+                        <div class="timeline">
 
                             <article class="timeline-item left">
                                 <a class="timeline-img" href="https://mdp.utn.edu.ar" target="_blank"
-                                    rel="noopener noreferrer" title="Sitio de la UTN">
-                                    <img src="./imgs/academy_utn.jpg" alt="Logo Universidad Tecnológica Nacional">
+                                    rel="noopener noreferrer" title="Universidad Tecnológica Nacional">
+                                    <img src="./imgs/academy_utn.webp" width="120" height="120" loading="lazy"
+                                        alt="Logo Universidad Tecnológica Nacional">
                                 </a>
                                 <div class="timeline-content">
-                                    <h3>Técnico Universitario en Programación</h3>
+                                    <h3 data-i18n="edu-utn">Técnico Universitario en Programación</h3>
                                     <p class="academia">Universidad Tecnológica Nacional · Mar del Plata</p>
-                                    <p class="fecha"><time datetime="2026-02">Febrero 2026</time></p>
-                                    <p id="en-curso" class="fecha" style="color: rgb(0, 132, 255);">Finalizado
-                                        (Certificado en curso)</p>
+                                    <p class="fecha"><time datetime="2026-02" data-i18n="date-2026-02">Febrero
+                                            2026</time></p>
+                                    <p class="fecha estado" data-i18n="en-curso">Finalizado (Certificado en curso)</p>
                                 </div>
                             </article>
 
                             <article class="timeline-item right">
                                 <a class="timeline-img" href="https://www.aluracursos.com" target="_blank"
-                                    rel="noopener noreferrer" title="Sitio de Alura Latam">
-                                    <img src="./imgs/academy_alura.jpg" alt="Logo Alura Latam">
+                                    rel="noopener noreferrer" title="Alura Latam">
+                                    <img src="./imgs/academy_alura.webp" width="120" height="120" loading="lazy"
+                                        alt="Logo Alura Latam">
                                 </a>
                                 <div class="timeline-content">
-                                    <h3>Backend Developer en Java</h3>
-                                    <p class="academia">Alura Latam · Oracle Next Education G5
-                                    </p>
-                                    <p class="fecha"><time datetime="2023-11">Noviembre 2023</time></p>
-                                    <a class="btn-certificado btn-right"
+                                    <h3 data-i18n="edu-alura">Backend Developer en Java</h3>
+                                    <p class="academia">Alura Latam · Oracle Next Education G5</p>
+                                    <p class="fecha"><time datetime="2023-11" data-i18n="date-2023-11">Noviembre
+                                            2023</time></p>
+                                    <a class="btn-certificado"
                                         href="https://app.aluracursos.com/program/certificate/d7df6f22-2f1e-4f8c-9dad-85bce34baf3b"
-                                        target="_blank" rel="noopener noreferrer"
-                                        title="Ver certificado (nueva pestaña)">
-                                        ...
-                                    </a>
+                                        target="_blank" rel="noopener noreferrer" data-i18n="cert">Ver certificado</a>
                                 </div>
                             </article>
 
                             <article class="timeline-item left">
                                 <a class="timeline-img" href="https://egg.live/es/home" target="_blank"
-                                    rel="noopener noreferrer" title="Sitio de Egg Live">
-                                    <img src="./imgs/academy_egg.jpg" alt="Logo Egg Live">
+                                    rel="noopener noreferrer" title="Egg Live">
+                                    <img src="./imgs/academy_egg.webp" width="120" height="120" loading="lazy"
+                                        alt="Logo Egg Live">
                                 </a>
                                 <div class="timeline-content">
-                                    <h3>Programación Full Stack</h3>
+                                    <h3 data-i18n="edu-egg">Programación Full Stack</h3>
                                     <p class="academia">Egg Live · Argentina Programa 4.0</p>
-                                    <p class="fecha"><time datetime="2023-09">Septiembre 2023</time></p>
-                                    <a class="btn-certificado btn-right"
+                                    <p class="fecha"><time datetime="2023-09" data-i18n="date-2023-09">Septiembre
+                                            2023</time></p>
+                                    <a class="btn-certificado"
                                         href="https://www.linkedin.com/in/danielfrancoherrera/details/education/1705426944387/single-media-viewer/?profileId=ACoAADfEVbUB26d36CHG2Y8fwUAVfDvcInmWh1w"
-                                        target="_blank" rel="noopener noreferrer"
-                                        title="Ver certificado (nueva pestaña)">
-                                        ...
-                                    </a>
+                                        target="_blank" rel="noopener noreferrer" data-i18n="cert">Ver certificado</a>
                                 </div>
                             </article>
 
                             <article class="timeline-item right">
                                 <a class="timeline-img" href="https://www.linkedin.com/company/nicsantech/"
-                                    target="_blank" rel="noopener noreferrer" title="Nicsan Tech en LinkedIn">
-                                    <img src="./imgs/academy_nicsan.jpg" alt="Logo Nicsan Tech">
+                                    target="_blank" rel="noopener noreferrer" title="Nicsan Tech">
+                                    <img src="./imgs/academy_nicsan.webp" width="100" height="100" loading="lazy"
+                                        alt="Logo Nicsan Tech">
                                 </a>
                                 <div class="timeline-content">
-                                    <h3>Web Full Stack en Javascript</h3>
+                                    <h3 data-i18n="edu-nicsan">Web Full Stack en JavaScript</h3>
                                     <p class="academia">MDP Programa · Constana / Nicsan Tech</p>
-                                    <p class="fecha"><time datetime="2023-06">Junio 2023</time></p>
-                                    <a class="btn-certificado btn-right"
+                                    <p class="fecha"><time datetime="2023-06" data-i18n="date-2023-06">Junio
+                                            2023</time></p>
+                                    <a class="btn-certificado"
                                         href="https://www.linkedin.com/in/danielfrancoherrera/overlay/Certifications/1167467041/treasury/?profileId=ACoAADfEVbUB26d36CHG2Y8fwUAVfDvcInmWh1w"
-                                        target="_blank" rel="noopener noreferrer"
-                                        title="Ver certificado (nueva pestaña)">
-                                        ...
-                                    </a>
+                                        target="_blank" rel="noopener noreferrer" data-i18n="cert">Ver certificado</a>
                                 </div>
                             </article>
 
                             <article class="timeline-item left">
                                 <a class="timeline-img" href="https://unioninformatica.org" target="_blank"
-                                    rel="noopener noreferrer" title="Sitio de Unión Informática">
-                                    <img src="./imgs/academy_ui.jpg" alt="Logo Unión Informática">
+                                    rel="noopener noreferrer" title="Unión Informática">
+                                    <img src="./imgs/academy_ui.webp" width="100" height="100" loading="lazy"
+                                        alt="Logo Unión Informática">
                                 </a>
                                 <div class="timeline-content">
-                                    <h3>Base de datos en SQL Server</h3>
+                                    <h3 data-i18n="edu-ui">Base de datos en SQL Server</h3>
                                     <p class="academia">Unión Informática</p>
-                                    <p class="fecha"><time datetime="2023-04">Abril 2023</time></p>
-                                    <a class="btn-certificado btn-right"
+                                    <p class="fecha"><time datetime="2023-04" data-i18n="date-2023-04">Abril
+                                            2023</time></p>
+                                    <a class="btn-certificado"
                                         href="https://www.linkedin.com/in/danielfrancoherrera/overlay/Certifications/332523891/treasury/?profileId=ACoAADfEVbUB26d36CHG2Y8fwUAVfDvcInmWh1w"
-                                        target="_blank" rel="noopener noreferrer"
-                                        title="Ver certificado (nueva pestaña)">
-                                        ...
-                                    </a>
+                                        target="_blank" rel="noopener noreferrer" data-i18n="cert">Ver certificado</a>
                                 </div>
                             </article>
 
                             <article class="timeline-item right">
                                 <a class="timeline-img" href="https://tecnica2mardel.wordpress.com" target="_blank"
                                     rel="noopener noreferrer" title="E.E.S.T. Nº 2">
-                                    <img src="./imgs/academy_eest2.jpg" alt="Logo E.E.S.T. Nº 2 Educación y Trabajo">
+                                    <img src="./imgs/academy_eest2.webp" width="120" height="120" loading="lazy"
+                                        alt="Logo E.E.S.T. Nº 2 Educación y Trabajo">
                                 </a>
                                 <div class="timeline-content">
-                                    <h3>Técnico en Informática Personal y Profesional</h3>
+                                    <h3 data-i18n="edu-eest">Técnico en Informática Personal y Profesional</h3>
                                     <p class="academia">E.E.S.T. Nº 2 "Educación y Trabajo"</p>
-                                    <p class="fecha"><time datetime="2020-02">Febrero 2020</time></p>
-                                    <a class="btn-certificado btn-right"
+                                    <p class="fecha"><time datetime="2020-02" data-i18n="date-2020-02">Febrero
+                                            2020</time></p>
+                                    <a class="btn-certificado"
                                         href="https://www.linkedin.com/in/danielfrancoherrera/overlay/Education/866040018/treasury/?profileId=ACoAADfEVbUB26d36CHG2Y8fwUAVfDvcInmWh1w"
-                                        target="_blank" rel="noopener noreferrer"
-                                        title="Ver certificado (nueva pestaña)">
-                                        ...
-                                    </a>
+                                        target="_blank" rel="noopener noreferrer" data-i18n="cert">Ver certificado</a>
                                 </div>
                             </article>
 
                         </div>
-
                     </div>
                 </div>
             </section>
 
             <!-- CONTACTO -->
-            <section id="contacto" class="container-field" role="region" aria-labelledby="title-4">
+            <section id="contacto" class="container-field" aria-labelledby="title-4">
                 <div class="field">
-                    <img class="img-field" src="./imgs/field_4.png" alt="Ilustración contacto">
+                    <img class="img-field" src="./imgs/field_4.webp" width="400" height="308" loading="lazy"
+                        alt="">
                     <div class="field-about">
-                        <h2 class="field-title" id="title-4">Información y Contacto</h2>
-                        <p class="field-description" id="description-4">Cualquier medio de contacto disponible.</p>
+                        <h2 class="field-title" id="title-4" data-i18n="title-4">Información y Contacto</h2>
+                        <p class="field-description" data-i18n="description-4">Cualquier medio de contacto disponible.
+                        </p>
                     </div>
                     <div class="field-content">
                         <div class="contact">
 
                             <!-- Izquierda: invitación + métodos directos -->
                             <div class="contact-aside">
-                                <span class="contact-eyebrow"><span class="dot" aria-hidden="true"></span> <span
-                                        id="tag-4">Disponible
-                                        para nuevos proyectos</span></span>
-                                <h2 class="contact-heading">
-                                    <span id="subtitle-4">Hagamos algo</span>
+                                <span class="contact-eyebrow"><span class="dot" aria-hidden="true"></span>
+                                    <span data-i18n="tag-4">Disponible para nuevos proyectos</span></span>
+                                <h3 class="contact-heading">
+                                    <span data-i18n="subtitle-4">Hagamos algo</span>
                                     <br>
-                                    <span id="sub-subtitle-4">juntos</span>
-                                </h2>
-                                <p class="contact-lead" id="text-4">¿Tenés un proyecto web o una propuesta? Escribime y
-                                    te respondo
-                                    a la brevedad.</p>
+                                    <span class="contact-heading-accent" data-i18n="sub-subtitle-4">juntos</span>
+                                </h3>
+                                <p class="contact-lead" data-i18n="text-4">¿Tenés un proyecto web o una propuesta?
+                                    Escribime y te respondo a la brevedad.</p>
 
                                 <div class="contact-methods">
                                     <a class="contact-method" href="mailto:danielherreradeveloper@gmail.com">
@@ -382,10 +402,10 @@
                                             <span class="m-value">/DanielHerrer</span>
                                         </span>
                                     </a>
-                                    <div class="contact-method" style="cursor: default;">
+                                    <div class="contact-method contact-method-static">
                                         <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
                                         <span>
-                                            <span class="m-label" id="ubication-4">Ubicación</span>
+                                            <span class="m-label" data-i18n="ubication-4">Ubicación</span>
                                             <span class="m-value">Mar del Plata, Argentina</span>
                                         </span>
                                     </div>
@@ -395,21 +415,19 @@
                             <!-- Derecha: formulario (Formspree) -->
                             <form class="contact-form" action="https://formspree.io/f/xzdleogd" method="POST">
                                 <div class="contact-field">
-                                    <label for="cf-name" id="name-4">Nombre</label>
-                                    <input id="cf-name" type="text" name="name" data-es="Tu nombre" data-en="Your name"
-                                        placeholder="Your name" required autocomplete="name">
+                                    <label for="cf-name" data-i18n="name-4">Nombre</label>
+                                    <input id="cf-name" type="text" name="name" data-i18n-placeholder="ph-name"
+                                        placeholder="Tu nombre" required autocomplete="name">
                                 </div>
                                 <div class="contact-field">
                                     <label for="cf-email">Email</label>
-                                    <input id="cf-email" type="email" name="email" data-es="tu@email.com"
-                                        data-en="your@email.com" placeholder="your@email.com" required
-                                        autocomplete="email">
+                                    <input id="cf-email" type="email" name="email" data-i18n-placeholder="ph-email"
+                                        placeholder="tu@email.com" required autocomplete="email">
                                 </div>
                                 <div class="contact-field">
-                                    <label for="cf-message" id="msg-4">Mensaje</label>
+                                    <label for="cf-message" data-i18n="msg-4">Mensaje</label>
                                     <textarea id="cf-message" name="message" rows="4"
-                                        placeholder="Tell me how I can help..."
-                                        data-es="Contame en qué puedo ayudarte..." data-en="Tell me how I can help..."
+                                        data-i18n-placeholder="ph-message" placeholder="Contame en qué puedo ayudarte..."
                                         required></textarea>
                                 </div>
 
@@ -419,9 +437,9 @@
 
                                 <button class="contact-submit" type="submit">
                                     <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
-                                    <span id="submit-4">Enviar mensaje</span>
+                                    <span data-i18n="submit-4">Enviar mensaje</span>
                                 </button>
-                                <p class="contact-note" id="note-4">Te respondo dentro de las 48 horas.</p>
+                                <p class="contact-note" data-i18n="note-4">Te respondo dentro de las 48 horas.</p>
                             </form>
 
                         </div>
@@ -431,8 +449,9 @@
         </div>
     </main>
 
-    <footer role="contentinfo" class="footer">
-        <p>&copy; <span id="year"></span> Daniel F. Herrera · Todos los derechos reservados</p>
+    <footer class="footer">
+        <p>&copy; <span id="year"></span> Daniel F. Herrera · <span data-i18n="rights">Todos los derechos
+                reservados</span></p>
     </footer>
 
     <script src="./js/index.js"></script>
