@@ -882,308 +882,894 @@ textarea {
     color: white;
 }
 
-/* PROYECTOS _________________________________________________*/
+/* PROYECTOS _________________________________________________
+   Grilla "bento": tarjetas con forma de ventana de navegador,
+   dos destacadas a doble ancho y un mosaico final hacia GitHub. */
 
-.field-content-web {
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 1.6vw, 1.5rem);
     margin: 0 3vw 3vh 3vw;
-    font-size: var(--size-font-s);
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
 }
 
-.card-web {
-    width: 30%;
-    text-decoration: none;
-    background-color: white;
-    border-radius: 12px;
-    color: black;
-    margin: 10px 10px;
-    text-align: center;
-    overflow: hidden;
-    line-height: 1rem;
+.project-card,
+.project-cta {
+    --d: 0ms;
     position: relative;
-    /* ancla el brillo y la línea */
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    border-radius: 20px;
+    color: var(--color-text);
+    text-decoration: none;
+    transition:
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.3s ease,
+        box-shadow 0.45s ease,
+        opacity 0.7s var(--d) ease,
+        translate 0.8s var(--d) cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.card-web:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.22);
+/* aparición al entrar en pantalla (solo si hay JS) */
+.js .project-card:not(.is-visible),
+.js .project-cta:not(.is-visible) {
+    opacity: 0;
+    translate: 0 28px;
 }
 
-/* zoom de la captura */
+.project-card {
+    --mx: 50%;
+    --my: 0%;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--color-border);
+    background:
+        radial-gradient(420px circle at var(--mx) var(--my), var(--color-main-soft), transparent 60%),
+        var(--color-surface);
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* borde que se ilumina siguiendo al cursor */
+.project-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    padding: 1px;
+    border-radius: inherit;
+    background: radial-gradient(260px circle at var(--mx) var(--my), var(--color-main), transparent 70%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.project-card:hover,
+.project-card:focus-within {
+    transform: translateY(-6px);
+    border-color: var(--color-border-strong);
+    box-shadow: 0 28px 60px -30px rgba(0, 0, 0, 0.75);
+}
+
+.project-card:hover::after,
+.project-card:focus-within::after {
+    opacity: 1;
+}
+
+/* --- Ventana del navegador --- */
+.project-window {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    margin: 10px 10px 0;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-primary);
+    overflow: hidden;
+}
+
+.project-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    height: 30px;
+    padding: 0 0.7rem;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-field-bg);
+}
+
+.project-dots {
+    display: flex;
+    gap: 5px;
+    flex-shrink: 0;
+}
+
+.project-dots i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-border-strong);
+    transition: background-color 0.3s ease;
+}
+
+.project-card:hover .project-dots i:nth-child(1) { background: #ff5f57; }
+.project-card:hover .project-dots i:nth-child(2) { background: #febc2e; }
+.project-card:hover .project-dots i:nth-child(3) { background: #28c840; }
+
+.project-url {
+    flex: 1;
+    min-width: 0;
+    max-width: 260px;
+    margin: 0 auto;
+    padding: 1px 10px;
+    border-radius: 6px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-dim);
+    font-size: 0.68rem;
+    line-height: 1.5;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
 .card-gallery {
     position: relative;
-    width: 100%;
-    height: 130px;
+    flex: 1;
+    aspect-ratio: 16 / 10;
     overflow: hidden;
 }
 
 .card-gallery img {
-
-    width: 100%;
-    display: block;
-    opacity: 0;
-    transition: opacity 0.6s ease,
-        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* la primera imagen define la altura del contenedor */
-.card-gallery img:not(:first-child) {
     position: absolute;
     inset: 0;
+    width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: top;
+    opacity: 0;
+    transform: scale(1.01);
+    transition: opacity 0.6s ease, transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* solo la imagen activa se ve */
 .card-gallery img.active {
     opacity: 1;
 }
 
-/* el zoom ahora aplica a las 3, así el crossfade no re-hace el zoom */
-.card-web:hover .card-gallery img {
-    transform: scale(1.06);
+.project-card:hover .card-gallery img {
+    transform: scale(1.05);
 }
 
-/* brillo diagonal que cruza la card */
-.card-web::before {
+/* indicador de capturas (solo en proyectos con varias) */
+.project-shots {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    display: flex;
+    gap: 4px;
+    padding: 4px 6px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(4px);
+}
+
+.project-shots i {
+    width: 6px;
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.5);
+    transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.project-shots i.is-on {
+    width: 16px;
+    background: #fff;
+}
+
+/* --- Texto de la tarjeta --- */
+.project-body {
+    display: flex;
+    flex-direction: column;
+    padding: 1.1rem 1.3rem 1.3rem;
+}
+
+.project-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.55rem;
+}
+
+.project-num {
+    font-family: var(--font-title);
+    font-size: 1.05rem;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    color: var(--color-main);
+}
+
+.project-tag {
+    padding: 0.2rem 0.65rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 999px;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.4;
+    color: var(--color-text-dim);
+}
+
+.project-card .card-title {
+    margin: 0 0 0.25rem;
+    font-family: var(--font-title);
+    font-size: clamp(1.6rem, 2.1vw, 2rem);
+    letter-spacing: 0.03em;
+    line-height: 1.05;
+    color: var(--color-text);
+}
+
+.project-card .card-subtitle {
+    margin: 0 0 1rem;
+    font-size: 0.95rem;
+    color: var(--color-text-dim);
+}
+
+.project-visit {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: auto;
+    align-self: flex-start;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    color: var(--color-main);
+}
+
+.project-visit svg,
+.project-cta-arrow svg,
+.btn-certificado svg {
+    width: 1em;
+    height: 1em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-card:hover .project-visit svg,
+.project-card:focus-within .project-visit svg {
+    transform: translate(3px, -3px);
+}
+
+/* --- Enlace principal: el título se "estira" a toda la tarjeta --- */
+.project-link {
+    font-family: inherit;
+    color: inherit;
+    text-decoration: none;
+}
+
+.project-link::after {
     content: "";
     position: absolute;
-    top: 0;
-    left: -80%;
-    width: 55%;
-    height: 100%;
-    background: linear-gradient(120deg,
-            rgba(255, 255, 255, 0) 0%,
-            rgba(255, 255, 255, 0.45) 50%,
-            rgba(255, 255, 255, 0) 100%);
-    transform: skewX(-20deg);
-    z-index: 3;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+}
+
+.project-link:focus-visible {
+    outline: none;
+}
+
+.project-card:has(.project-link:focus-visible) {
+    outline: 2px solid var(--color-main);
+    outline-offset: 3px;
+}
+
+/* --- Estado del proyecto, sobre la captura --- */
+.project-status {
+    --tone: 34, 197, 94;
+    --tone-text: #6ee7a0;
+    position: absolute;
+    top: 40px;
+    left: 10px;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.3rem 0.75rem 0.3rem 0.6rem;
+    border: 1px solid rgba(var(--tone), 0.55);
+    border-radius: 999px;
+    background:
+        linear-gradient(rgba(var(--tone), 0.2), rgba(var(--tone), 0.2)),
+        rgba(8, 10, 22, 0.72);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    color: var(--tone-text);
     pointer-events: none;
 }
 
-.card-web:hover::before {
-    animation: shine 0.9s ease;
+.project-status.is-dev {
+    --tone: 249, 115, 22;
+    --tone-text: #fdba74;
 }
 
-@keyframes shine {
-    0% {
-        left: -80%;
+.project-status.is-academic {
+    --tone: 139, 92, 246;
+    --tone-text: #c4b5fd;
+}
+
+.project-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgb(var(--tone));
+    box-shadow: 0 0 8px rgb(var(--tone));
+}
+
+/* en producción: la etiqueta "late" para que se note que está viva */
+.project-status.is-live {
+    animation: status-glow 2s ease-in-out infinite;
+}
+
+.project-status.is-live .project-status-dot {
+    animation: status-blink 1s ease-in-out infinite;
+}
+
+@keyframes status-glow {
+    50% {
+        box-shadow: 0 0 0 4px rgba(var(--tone), 0.12), 0 0 18px rgba(var(--tone), 0.45);
+        border-color: rgba(var(--tone), 0.9);
     }
+}
 
-    100% {
-        left: 130%;
+@keyframes status-blink {
+    50% {
+        opacity: 0.25;
     }
 }
 
-/* título con color de acento */
-.card-web .card-title {
-    font-size: 1.2rem;
-    padding: 3px 3px 0 3px;
-    margin: 0;
-    transition: color 0.3s ease;
-}
-
-.card-web:hover .card-title {
-    color: #2563eb;
-    /* cambialo por el color de tu marca */
-}
-
-/* línea de acento que crece bajo el subtítulo */
-.card-web .card-subtitle {
-    color: #2c3342;
-    font-size: 0.8rem;
-    padding: 0 2px 12px 2px;
-    /* el 12px deja lugar para la línea */
-    margin: 0;
+/* --- Enlace al hito académico --- */
+.project-origin {
     position: relative;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    align-self: flex-start;
+    margin: 0 0 1rem;
+    padding: 0.3rem 0.8rem 0.3rem 0.65rem;
+    border: 1px solid rgba(139, 92, 246, 0.4);
+    border-radius: 10px;
+    background: rgba(139, 92, 246, 0.1);
+    font-size: 0.8rem;
+    color: #c4b5fd;
+    text-decoration: none;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
-.card-web .card-subtitle::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    bottom: 4px;
-    width: 0;
-    height: 3px;
-    background: #2563eb;
-    /* mismo acento que el título */
-    border-radius: 2px;
-    transform: translateX(-50%);
-    transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+.project-origin-logo {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    margin-left: -0.35rem;
+    border: 2px solid rgba(139, 92, 246, 0.6);
+    border-radius: 50%;
+    background: #fff;
+    object-fit: cover;
 }
 
-.card-web:hover .card-subtitle::after {
-    width: 46px;
+.project-origin:hover,
+.project-origin:focus-visible {
+    background: rgba(139, 92, 246, 0.22);
+    border-color: rgba(139, 92, 246, 0.8);
 }
 
-/* respeta a quien prefiere menos movimiento */
+.light-mode .project-origin {
+    color: #5b21b6;
+    background: rgba(139, 92, 246, 0.08);
+}
+
+/* el hito enlazado se resalta al llegar */
+.timeline-item {
+    scroll-margin-top: 7rem;
+}
+
+.timeline-item:target .timeline-content {
+    animation: hito-flash 2.4s ease;
+}
+
+@keyframes hito-flash {
+    0%,
+    40% {
+        border-color: var(--color-main);
+        box-shadow: 0 0 0 3px var(--color-main-soft), 0 0 30px var(--color-main-soft);
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
 
-    .card-web,
-    .card-web img,
-    .card-web::before,
-    .card-web .card-subtitle::after {
-        transition: none;
+    .project-status.is-live,
+    .project-status.is-live .project-status-dot,
+    .timeline-item:target .timeline-content {
         animation: none;
     }
 }
 
-/* LINEA DE TIEMPO _______________________________________________ */
+/* --- Tarjetas destacadas: doble ancho, captura y texto lado a lado --- */
+.project-card.is-wide {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+}
+
+.project-card.is-wide .project-window {
+    margin: 10px 0 10px 10px;
+}
+
+.project-card.is-wide .card-gallery {
+    aspect-ratio: auto;
+    min-height: 220px;
+}
+
+.project-card.is-wide .project-body {
+    justify-content: flex-end;
+    padding: 1.6rem;
+}
+
+.project-card.is-wide .card-title {
+    font-size: clamp(2rem, 3vw, 2.8rem);
+}
+
+.project-card.is-reverse {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+}
+
+.project-card.is-reverse .project-window {
+    order: 2;
+    margin: 10px 10px 10px 0;
+}
+
+/* --- Mosaico final hacia GitHub --- */
+.project-cta {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.3rem;
+    min-height: 220px;
+    padding: 1.5rem;
+    border: 1px dashed var(--color-border-strong);
+    background:
+        radial-gradient(120% 90% at 100% 0%, var(--color-main-soft), transparent 65%),
+        var(--color-field-bg);
+    overflow: hidden;
+}
+
+.project-cta-icon {
+    position: absolute;
+    top: 1.3rem;
+    left: 1.5rem;
+    font-size: 2.4rem;
+    color: var(--color-text);
+}
+
+.project-cta-kicker {
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-text-dim);
+}
+
+.project-cta-title {
+    font-family: var(--font-title);
+    font-size: clamp(1.8rem, 2.5vw, 2.3rem);
+    letter-spacing: 0.03em;
+    line-height: 1;
+}
+
+.project-cta-arrow {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 50%;
+    font-size: 1.1rem;
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.project-cta:hover,
+.project-cta:focus-visible {
+    transform: translateY(-6px);
+    border-style: solid;
+    border-color: var(--color-main);
+}
+
+.project-cta:hover .project-cta-arrow,
+.project-cta:focus-visible .project-cta-arrow {
+    background: var(--color-main);
+    border-color: var(--color-main);
+    color: var(--color-primary);
+}
+
+.project-cta:hover .project-cta-arrow svg,
+.project-cta:focus-visible .project-cta-arrow svg {
+    transform: rotate(45deg);
+}
+
+/* LINEA DE TIEMPO _______________________________________________
+   La línea sube del primer estudio al último y termina en una
+   flecha: se "carga" de abajo hacia arriba al entrar en pantalla. */
 
 .timeline {
+    --node: 56px;
+    --line-x: 50%;
+    --fill-ms: 2200ms;
     position: relative;
-    /*max-width: 800px;*/
-    margin: auto;
+    margin: 0 3vw 3vh 3vw;
+    padding: 4.75rem 0 2.5rem;
+    color: var(--color-text);
 }
 
-.timeline::after {
-    content: '';
+.timeline-track {
     position: absolute;
+    top: 3.25rem;
+    bottom: 0.4rem;
+    left: var(--line-x);
     width: 4px;
-    background-color: #33a6e9;
-    top: 0;
-    bottom: 0;
-    left: 50%;
     margin-left: -2px;
+    border-radius: 4px;
+    background: var(--color-border);
 }
 
-.timeline::before {
-    content: '';
+.timeline-fill {
     position: absolute;
-    top: -10px;
-    /* ajustá según tu diseño */
-    left: 50%;
-    transform: translateX(-50%);
-    width: 0;
-    height: 0;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(to top,
+            color-mix(in srgb, var(--color-main) 25%, transparent),
+            var(--color-main) 70%);
+    box-shadow: 0 0 18px var(--color-main-soft);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform var(--fill-ms) cubic-bezier(0.45, 0, 0.25, 1);
+}
 
-    /* Triángulo con dos palitos inclinados (flecha hacia abajo) */
-    border-left: 10px solid transparent;
-    border-right: 10px solid transparent;
-    border-bottom: 12px solid #33a6e9;
-    /* mismo color que la línea */
+.timeline.is-lit .timeline-fill {
+    transform: scaleY(1);
+}
+
+/* punta de flecha */
+.timeline-arrow {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    width: 26px;
+    height: 24px;
+    margin-left: -13px;
+    background: var(--color-border-strong);
+    clip-path: polygon(50% 0, 100% 100%, 50% 78%, 0 100%);
+    transition: background-color 0.4s calc(var(--fill-ms) - 200ms) ease, filter 0.4s calc(var(--fill-ms) - 200ms) ease;
+}
+
+.timeline.is-lit .timeline-arrow {
+    background: var(--color-main);
+    filter: drop-shadow(0 0 8px var(--color-main));
+    animation: timeline-arrow-float 2.4s calc(var(--fill-ms) + 200ms) ease-in-out infinite;
+}
+
+@keyframes timeline-arrow-float {
+    50% {
+        translate: 0 -5px;
+    }
+}
+
+/* etiqueta "Hoy" sobre la flecha */
+.timeline-now {
+    position: absolute;
+    top: -3.4rem;
+    left: 50%;
+    translate: -50% 0;
+    padding: 0.15rem 0.75rem 0.05rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 999px;
+    background: var(--color-primary);
+    font-family: var(--font-title);
+    font-size: 0.95rem;
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+    color: var(--color-text);
+}
+
+/* punto de partida */
+.timeline-start {
+    position: absolute;
+    bottom: -7px;
+    left: 50%;
+    width: 14px;
+    height: 14px;
+    margin-left: -7px;
+    border: 3px solid var(--color-main);
+    border-radius: 50%;
+    background: var(--color-primary);
+}
+
+.timeline-list {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.75rem, 4vh, 2.75rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
 .timeline-item {
-    padding: 0rem 0.75rem;
+    --lit-delay: 0ms;
     position: relative;
     width: 50%;
 }
 
-/* PUNTO VERDE EXTRA, INNECESARIO
-.timeline-item::after {
-    content: "";
-    position: absolute;
-    top: 15px;
-    width: 20px;
-    height: 20px;
-    right: -10px;
-    background-color: white;
-    border: 4px solid #4CAF50;
-    border-radius: 50%;
-    z-index: 1;
-} */
+/* en escritorio las tarjetas se encastran en zigzag */
+@media (min-width: 992px) {
+    .timeline-list {
+        gap: 0;
+    }
+
+    .timeline-item + .timeline-item {
+        margin-top: -3rem;
+    }
+}
 
 .timeline-item.left {
-    left: 0;
-    text-align: right;
+    padding-right: calc(var(--node) / 2 + 2rem);
 }
 
 .timeline-item.right {
-    left: 50%;
-    text-align: left;
+    margin-left: 50%;
+    padding-left: calc(var(--node) / 2 + 2rem);
 }
 
-.timeline-content {
-    padding: 0.5rem 1rem;
-    background-color: white;
-    position: relative;
-    border-radius: 6px;
-    box-shadow: 0 0px 10px var(--color-main); /* rgba(0, 217, 255, 0.75) */
-    /*opacity: 0.25;*/
-}
-
-.timeline-content .estado {
-    color: rgb(0, 132, 255);
-}
-
-.timeline-item.left .timeline-content {
-    margin-right: 25px;
-}
-
-.timeline-item.right .timeline-content {
-    margin-left: 25px;
-}
-
+/* --- Logo sobre la línea --- */
 .timeline-img {
     position: absolute;
-    top: 30%;
-    width: 50px;
-    height: 50px;
+    top: 1.1rem;
+    z-index: 1;
+    display: block;
+    width: var(--node);
+    height: var(--node);
+    border: 3px solid var(--color-primary);
     border-radius: 50%;
-    overflow: hidden;
-    border: 2px solid #33a6e9;
-    background-color: white;
-    z-index: 2;
-}
-
-.timeline-img:hover {
-    transition: 0.3s;
-    box-shadow: 0 0 25px rgba(45, 159, 235, 1);
+    background: #fff;
+    box-shadow: 0 0 0 2px var(--color-border-strong);
+    transition:
+        box-shadow 0.4s var(--lit-delay) ease,
+        transform 0.3s ease;
 }
 
 .timeline-item.left .timeline-img {
-    right: -25px;
+    right: calc(var(--node) / -2);
 }
 
 .timeline-item.right .timeline-img {
-    left: -25px;
+    left: calc(var(--node) / -2);
 }
 
 .timeline-img img {
+    display: block;
     width: 100%;
     height: 100%;
+    border-radius: 50%;
     object-fit: cover;
 }
 
+.timeline.is-lit .timeline-img {
+    box-shadow: 0 0 0 2px var(--color-main), 0 0 22px var(--color-main-soft);
+}
+
+.timeline-img:hover,
+.timeline-img:focus-visible {
+    transform: scale(1.1);
+}
+
+/* el último logro late suavemente */
+.timeline-item.is-current .timeline-img::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border: 2px solid var(--color-main);
+    border-radius: 50%;
+    opacity: 0;
+}
+
+.timeline.is-lit .timeline-item.is-current .timeline-img::after {
+    animation: timeline-pulse 2.2s var(--fill-ms) ease-out infinite;
+}
+
+@keyframes timeline-pulse {
+    0% {
+        opacity: 0.8;
+        transform: scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1.45);
+    }
+}
+
+/* --- Tarjeta --- */
+.timeline-content {
+    position: relative;
+    padding: 1.2rem 1.4rem 1.3rem;
+    border: 1px solid var(--color-border);
+    border-radius: 18px;
+    background:
+        linear-gradient(160deg, var(--color-main-soft), transparent 55%),
+        var(--color-surface);
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.4s ease,
+        opacity 0.7s ease,
+        translate 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.timeline-content:hover {
+    border-color: var(--color-border-strong);
+    box-shadow: 0 22px 50px -30px rgba(0, 0, 0, 0.75);
+}
+
+/* conector entre la tarjeta y el logo */
+.timeline-content::before {
+    content: "";
+    position: absolute;
+    top: calc(1.1rem + var(--node) / 2 - 1px);
+    width: 2rem;
+    height: 2px;
+}
+
+.timeline-item.left .timeline-content::before {
+    right: calc(-2rem - 1px);
+    background: linear-gradient(to right, var(--color-border-strong), var(--color-main));
+}
+
+.timeline-item.right .timeline-content::before {
+    left: calc(-2rem - 1px);
+    background: linear-gradient(to left, var(--color-border-strong), var(--color-main));
+}
+
+.js .timeline-item.left:not(.is-visible) .timeline-content {
+    opacity: 0;
+    translate: -28px 0;
+}
+
+.js .timeline-item.right:not(.is-visible) .timeline-content {
+    opacity: 0;
+    translate: 28px 0;
+}
+
+.timeline-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.7rem;
+}
+
+.timeline-date {
+    padding: 0.2rem 0.7rem 0.05rem;
+    border: 1px solid color-mix(in srgb, var(--color-main) 35%, transparent);
+    border-radius: 999px;
+    background: var(--color-main-soft);
+    font-family: var(--font-title);
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    color: var(--color-main);
+}
+
+.timeline-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-text-dim);
+}
+
+.timeline-badge-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #2ecc71;
+    box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.2);
+}
+
 .timeline-content h3 {
-    margin: 0 0 0.2rem;
-    font-size: 1.25rem;
-    color: #333;
+    margin: 0 0 0.3rem;
+    font-family: var(--font-title);
+    font-size: clamp(1.45rem, 2vw, 1.85rem);
+    letter-spacing: 0.03em;
+    line-height: 1.1;
+    color: var(--color-text);
 }
 
 .timeline-content .academia {
-    font-size: 0.95rem;
-    color: #777;
-    margin-bottom: 0;
+    margin: 0 0 1rem;
+    font-size: 0.92rem;
+    color: var(--color-text-dim);
 }
 
-.timeline-content .fecha {
+.timeline-content .estado {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0;
+    padding: 0.45rem 0.85rem;
+    border: 1px solid rgba(245, 185, 66, 0.35);
+    border-radius: 10px;
+    background: rgba(245, 185, 66, 0.1);
     font-size: 0.85rem;
-    color: #777;
-    margin-bottom: 5px;
+    color: #f5b942;
+}
+
+.light-mode .timeline-content .estado {
+    color: #8a5a00;
+    border-color: rgba(176, 116, 0, 0.35);
+    background: rgba(245, 185, 66, 0.14);
 }
 
 .timeline-content .btn-certificado {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 0.95rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 10px;
+    font-size: 0.85rem;
+    color: var(--color-text);
     text-decoration: none;
-    font-size: 0.9rem;
-    background-color: #101b2b;
-    color: #4fc7ff;
-    padding: 2px 10px;
-    border: 1px solid #4fc7ff;
-    border-radius: 15px;
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
 }
 
-.timeline-content .btn-certificado:hover {
-    background-color: #4fc7ff;
-    border: 1px solid #fff;
-    color: #fff;
-    transition: ease 0.3s;
+.timeline-content .btn-certificado:hover,
+.timeline-content .btn-certificado:focus-visible {
+    background: var(--color-main);
+    border-color: var(--color-main);
+    color: var(--color-primary);
+}
+
+.timeline-content .btn-certificado:hover svg,
+.timeline-content .btn-certificado:focus-visible svg {
+    transform: translate(2px, -2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .project-card,
+    .project-cta,
+    .card-gallery img,
+    .timeline-fill,
+    .timeline-arrow,
+    .timeline-img,
+    .timeline-content {
+        transition: none;
+    }
+
+    .timeline.is-lit .timeline-arrow,
+    .timeline.is-lit .timeline-item.is-current .timeline-img::after {
+        animation: none;
+    }
 }
 
 /* CONTACTO _____________________________________*/
@@ -1724,39 +2310,46 @@ a.contact-method:focus-visible {
         justify-content: flex-end;
     }
 
+    /* PROYECTOS: dos columnas, las destacadas ocupan la fila entera */
+    .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .project-cta {
+        grid-column: span 2;
+        min-height: 170px;
+    }
+
     /* LINEA DE TIEMPO: una sola columna con la línea a la izquierda */
-    .timeline::after,
-    .timeline::before {
-        left: 25px;
+    .timeline {
+        --line-x: calc(var(--node) / 2);
     }
 
-    .timeline-item {
-        width: 100%;
-        padding-left: 60px;
-        padding-right: 25px;
-    }
-
+    .timeline-item,
     .timeline-item.left,
     .timeline-item.right {
-        left: 0;
-        text-align: left;
-    }
-
-    .timeline-item.left .timeline-content,
-    .timeline-item.right .timeline-content {
-        margin: 0 0 1rem 40px;
+        width: 100%;
+        margin-left: 0;
+        padding-left: calc(var(--node) + 1.25rem);
+        padding-right: 0;
     }
 
     .timeline-item.left .timeline-img,
     .timeline-item.right .timeline-img {
         left: 0;
+        right: auto;
     }
 
-    /* PROYECTOS: dos cards por fila */
-    .card-web {
-        width: 45%;
-        border-radius: 8px;
-        padding-top: 15px;
+    .timeline-item.left .timeline-content::before,
+    .timeline-item.right .timeline-content::before {
+        left: calc(-1.25rem - 1px);
+        right: auto;
+        width: 1.25rem;
+        background: linear-gradient(to left, var(--color-border-strong), var(--color-main));
+    }
+
+    .js .timeline-item.left:not(.is-visible) .timeline-content {
+        translate: 28px 0;
     }
 }
 
@@ -1807,9 +2400,35 @@ a.contact-method:focus-visible {
         font-size: 1rem;
     }
 
-    /* PROYECTOS: una card por fila */
-    .card-web {
-        width: 90%;
+    /* PROYECTOS: una tarjeta por fila, todas en columna */
+    .projects-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .project-card.is-wide,
+    .project-card.is-reverse {
+        grid-column: auto;
+        display: flex;
+    }
+
+    .project-card.is-wide .project-window,
+    .project-card.is-reverse .project-window {
+        order: 0;
+        margin: 10px 10px 0;
+    }
+
+    .project-card.is-wide .card-gallery {
+        aspect-ratio: 16 / 10;
+        min-height: 0;
+    }
+
+    .project-card.is-wide .project-body {
+        padding: 1.1rem 1.3rem 1.3rem;
+    }
+
+    .project-cta {
+        grid-column: auto;
+        min-height: 180px;
     }
 
     /* CONTACTO: una sola columna */
@@ -1901,10 +2520,13 @@ a.contact-method:focus-visible {
         margin-top: 0.2rem;
     }
 
-    /* LINEA DE TIEMPO */
-    .timeline-item {
-        padding-left: 40px;
-        padding-right: 10px;
+    /* LINEA DE TIEMPO: logos más chicos */
+    .timeline {
+        --node: 44px;
+    }
+
+    .timeline-content {
+        padding: 1rem 1.1rem 1.1rem;
     }
 }
 

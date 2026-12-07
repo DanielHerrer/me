@@ -68,7 +68,10 @@ const translations = {
         'edu-nicsan': 'Web Full Stack en JavaScript',
         'edu-ui': 'Base de datos en SQL Server',
         'edu-eest': 'Técnico en Informática Personal y Profesional',
-        'date-2026-02': 'Febrero 2026',
+        'date-2026-09': 'Septiembre 2026',
+        'status-live': 'En producción',
+        'status-dev': 'En desarrollo',
+        'status-academic': 'Proyecto académico',
         'date-2023-11': 'Noviembre 2023',
         'date-2023-09': 'Septiembre 2023',
         'date-2023-06': 'Junio 2023',
@@ -76,6 +79,15 @@ const translations = {
         'date-2020-02': 'Febrero 2020',
         'en-curso': 'Finalizado (Certificado en curso)',
         'cert': 'Ver certificado',
+        'tag-site': 'Sitio institucional',
+        'tag-shop': 'E-commerce',
+        'tag-app': 'Web app',
+        'tag-tool': 'Herramienta',
+        'visit': 'Ver sitio',
+        'more-kicker': '¿Querés ver más?',
+        'more-title': 'Más proyectos en GitHub',
+        'now': 'Hoy',
+        'latest': 'Último logro',
 
         'title-4': 'Información y Contacto',
         'description-4': 'Cualquier medio de contacto disponible.',
@@ -151,7 +163,10 @@ const translations = {
         'edu-nicsan': 'Full Stack Web Development in JavaScript',
         'edu-ui': 'Databases with SQL Server',
         'edu-eest': 'Technician in Personal and Professional Computing',
-        'date-2026-02': 'February 2026',
+        'date-2026-09': 'September 2026',
+        'status-live': 'Live in production',
+        'status-dev': 'In development',
+        'status-academic': 'Academic project',
         'date-2023-11': 'November 2023',
         'date-2023-09': 'September 2023',
         'date-2023-06': 'June 2023',
@@ -159,6 +174,15 @@ const translations = {
         'date-2020-02': 'February 2020',
         'en-curso': 'Finished (Certificate in progress)',
         'cert': 'See certificate',
+        'tag-site': 'Business website',
+        'tag-shop': 'E-commerce',
+        'tag-app': 'Web app',
+        'tag-tool': 'Tool',
+        'visit': 'Visit site',
+        'more-kicker': 'Want to see more?',
+        'more-title': 'More projects on GitHub',
+        'now': 'Today',
+        'latest': 'Latest milestone',
 
         'title-4': 'Information and Contact',
         'description-4': 'Any means of contact available.',
@@ -233,7 +257,10 @@ const translations = {
         'edu-nicsan': 'Desenvolvimento Web Full Stack em JavaScript',
         'edu-ui': 'Banco de dados com SQL Server',
         'edu-eest': 'Técnico em Informática Pessoal e Profissional',
-        'date-2026-02': 'Fevereiro 2026',
+        'date-2026-09': 'Setembro 2026',
+        'status-live': 'Em produção',
+        'status-dev': 'Em desenvolvimento',
+        'status-academic': 'Projeto acadêmico',
         'date-2023-11': 'Novembro 2023',
         'date-2023-09': 'Setembro 2023',
         'date-2023-06': 'Junho 2023',
@@ -241,6 +268,15 @@ const translations = {
         'date-2020-02': 'Fevereiro 2020',
         'en-curso': 'Concluído (Certificado em andamento)',
         'cert': 'Ver certificado',
+        'tag-site': 'Site institucional',
+        'tag-shop': 'E-commerce',
+        'tag-app': 'Web app',
+        'tag-tool': 'Ferramenta',
+        'visit': 'Ver site',
+        'more-kicker': 'Quer ver mais?',
+        'more-title': 'Mais projetos no GitHub',
+        'now': 'Hoje',
+        'latest': 'Última conquista',
 
         'title-4': 'Informações e Contato',
         'description-4': 'Todos os meios de contato disponíveis.',
@@ -511,11 +547,47 @@ if (prefersReducedMotion || !('IntersectionObserver' in window)) {
 }
 
 /* =========================================================
-   CARRUSEL DE CAPTURAS EN HOVER
+   PROYECTOS: aparición, foco que sigue al cursor y
+   carrusel de capturas en hover
    ========================================================= */
+const projectTiles = document.querySelectorAll('.project-card, .project-cta');
+
+if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    projectTiles.forEach((tile) => tile.classList.add('is-visible'));
+} else {
+    const tileObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                tileObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15 });
+
+    projectTiles.forEach((tile, idx) => {
+        tile.style.setProperty('--d', `${(idx % 3) * 90}ms`); // escalonado por fila
+        tileObserver.observe(tile);
+    });
+}
+
+// El brillo del borde sigue al mouse (variables --mx / --my).
+document.querySelectorAll('.project-card').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        card.style.setProperty('--my', `${e.clientY - r.top}px`);
+    });
+});
 
 document.querySelectorAll('.card-web').forEach((card) => {
     const imgs = card.querySelectorAll('.card-gallery img');
+    const dots = card.querySelectorAll('.project-shots i');
+
+    const show = (n) => {
+        imgs.forEach((img, k) => img.classList.toggle('active', k === n));
+        dots.forEach((dot, k) => dot.classList.toggle('is-on', k === n));
+    };
+    show(0);
 
     // Cards con una sola captura (o con reduced-motion) quedan estáticas.
     if (imgs.length < 2 || prefersReducedMotion) return;
@@ -526,25 +598,73 @@ document.querySelectorAll('.card-web').forEach((card) => {
     const start = () => {
         if (timer) return; // evita duplicar el intervalo con hover + focus
         timer = setInterval(() => {
-            imgs[i].classList.remove('active');
             i = (i + 1) % imgs.length;
-            imgs[i].classList.add('active');
-        }, 1000); // tiempo por captura (ms)
+            show(i);
+        }, 1300); // tiempo por captura (ms)
     };
 
     const stop = () => {
         clearInterval(timer);
         timer = null;
-        imgs[i].classList.remove('active');
         i = 0;
-        imgs[0].classList.add('active'); // vuelve siempre a la primera
+        show(0); // vuelve siempre a la primera
     };
 
     card.addEventListener('mouseenter', start);
     card.addEventListener('mouseleave', () => {
         // Si la card sigue con foco de teclado, que siga rotando.
-        if (document.activeElement !== card) stop();
+        if (!card.contains(document.activeElement)) stop();
     });
-    card.addEventListener('focus', start);
-    card.addEventListener('blur', stop);
+    // la tarjeta ya no es un enlace: el foco lo reciben sus enlaces internos
+    card.addEventListener('focusin', start);
+    card.addEventListener('focusout', (e) => {
+        if (!card.contains(e.relatedTarget)) stop();
+    });
 });
+
+/* =========================================================
+   FORMACIÓN: la línea se "carga" de abajo hacia arriba
+   (del primer estudio al último) y termina en la flecha.
+   ========================================================= */
+const timeline = document.querySelector('.timeline');
+
+if (timeline) {
+    const track = timeline.querySelector('.timeline-track');
+    const items = timeline.querySelectorAll('.timeline-item');
+    const FILL_MS = 2200; // mismo valor que la transición del CSS
+
+    // Cada logo se enciende cuando la línea pasa por su altura.
+    const syncDelays = () => {
+        const t = track.getBoundingClientRect();
+        items.forEach((item) => {
+            const node = item.querySelector('.timeline-img').getBoundingClientRect();
+            const center = node.top + node.height / 2;
+            const fromBottom = Math.min(Math.max((t.bottom - center) / t.height, 0), 1);
+            item.style.setProperty('--lit-delay', `${Math.round(fromBottom * FILL_MS)}ms`);
+        });
+    };
+
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        timeline.classList.add('is-lit');
+        items.forEach((item) => item.classList.add('is-visible'));
+    } else {
+        const itemObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    itemObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.2 });
+        items.forEach((item) => itemObserver.observe(item));
+
+        const lineObserver = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting) {
+                syncDelays();
+                timeline.classList.add('is-lit');
+                lineObserver.disconnect();
+            }
+        }, { rootMargin: '0px 0px -35% 0px' });
+        lineObserver.observe(timeline);
+    }
+}
