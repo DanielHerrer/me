@@ -36,6 +36,9 @@ const translations = {
         'tag-text': '¡Buscando nuevos desafíos! 🚀',
         'hi': '¡Hola! Mi nombre es',
         'about': 'Desarrollador full-stack con formación en la Tecnicatura Universitaria en Programación (UTN). Cuento con experiencia en proyectos profesionales, personales y académicos, donde trabajé con Java y Spring en backend, bases de datos, Angular y TypeScript. Me desempeño diseñando y desarrollando sitios web, desde la conceptualización y el diseño hasta la implementación y la puesta en marcha.',
+        'role': 'Desarrollador Web Full-Stack',
+        'wa-cta': 'Escribime por WhatsApp',
+        'wa-text': 'Hola Daniel, vi tu portfolio y quiero consultarte por un proyecto.',
         'cv': 'Descargar CV',
         'aria-email': 'Enviar email',
         'aria-linkedin': 'Perfil de LinkedIn (se abre en una nueva pestaña)',
@@ -45,7 +48,28 @@ const translations = {
         'eyebrow-1': 'Trayectoria',
         'eyebrow-4': 'Hablemos',
         'title-2': 'Proyectos Destacados',
-        'description-2': 'Desafíos técnicos que aplican las tecnologías aprendidas.',
+        'description-2': 'Sitios en producción para clientes reales y proyectos de mi formación.',
+        'clients-kicker': 'Clientes reales',
+        'clients-title': 'Sitios en producción',
+        'clients-desc': 'Negocios que hoy trabajan con estos sitios.',
+        'academic-kicker': 'Formación',
+        'academic-title': 'Proyectos académicos',
+        'academic-desc': 'Desarrollados durante mis cursos y la carrera.',
+        'need-label': 'El desafío',
+        'done-label': 'Lo que hice',
+        'visit-site': 'Visitar sitio',
+        'hyper-client': 'Instituto de la Visión · Buenos Aires',
+        'hyper-need': 'El Instituto necesitaba presentar su servicio de oxigenación hiperbárica y que los pacientes pidan turno sin vueltas.',
+        'hyper-f1': 'Sitio en español, inglés y portugués',
+        'hyper-f2': 'Turnos directos por WhatsApp',
+        'hyper-f3': 'SEO local y diseño pensado para celulares',
+        'importech-client': 'Tienda de tecnología · Argentina',
+        'importech-need': 'Una tienda de celulares y tecnología que necesitaba mostrar su catálogo online y recibir consultas de compra.',
+        'importech-f1': 'Catálogo con buscador, filtros por marca y paginación',
+        'importech-f2': 'Ficha de producto con galería y consulta por WhatsApp',
+        'importech-f3': 'SEO técnico: datos estructurados y sitemap',
+        'reparapp-note': 'Los testimonios y cifras que muestra el sitio son de ejemplo.',
+        'origin-label': 'Desarrollado en la cursada de',
         'card-hyper': 'Servicio de oxigenoterapia hiperbárica',
         'card-importech': 'Tienda online de tecnología',
         'card-reparapp': 'Portal para solicitudes de trabajo',
@@ -104,7 +128,7 @@ const translations = {
         'submit-4': 'Enviar mensaje',
         'note-4': 'Te respondo dentro de las 48 horas.',
         'rights': 'Todos los derechos reservados',
-        'footer-tagline': 'Desarrollador Full-Stack Java. Diseño y construyo sitios web de punta a punta.',
+        'footer-tagline': 'Desarrollador Web Full-Stack. Diseño y construyo sitios web de punta a punta.',
         'footer-cta-eyebrow': '¿Tenés una idea?',
         'footer-cta-title': 'Hablemos',
         'footer-nav': 'Navegación',
@@ -131,6 +155,9 @@ const translations = {
         'tag-text': 'Looking for new challenges! 🚀',
         'hi': 'Hi! My name is',
         'about': 'Full-stack developer with a degree in Programming from the National Technological University (UTN). I have experience in professional, personal, and academic projects, working with Java and Spring on the backend, databases, Angular, and TypeScript. I design and develop websites, covering the entire process: from concept and design through to implementation and deployment.',
+        'role': 'Full-Stack Web Developer',
+        'wa-cta': 'Message me on WhatsApp',
+        'wa-text': 'Hi Daniel, I saw your portfolio and I would like to ask you about a project.',
         'cv': 'Download CV',
         'aria-email': 'Send email',
         'aria-linkedin': 'LinkedIn profile (opens in a new tab)',
@@ -140,7 +167,28 @@ const translations = {
         'eyebrow-1': 'Background',
         'eyebrow-4': "Let's talk",
         'title-2': 'Featured Projects',
-        'description-2': 'Technical challenges that apply the technologies learned.',
+        'description-2': 'Live websites for real clients and projects from my training.',
+        'clients-kicker': 'Real clients',
+        'clients-title': 'Live websites',
+        'clients-desc': 'Businesses that work with these sites today.',
+        'academic-kicker': 'Training',
+        'academic-title': 'Academic projects',
+        'academic-desc': 'Built during my courses and degree.',
+        'need-label': 'The challenge',
+        'done-label': 'What I did',
+        'visit-site': 'Visit site',
+        'hyper-client': 'Instituto de la Visión · Buenos Aires',
+        'hyper-need': 'The Institute needed to present its hyperbaric oxygen therapy service and let patients book appointments easily.',
+        'hyper-f1': 'Site in Spanish, English and Portuguese',
+        'hyper-f2': 'Direct booking through WhatsApp',
+        'hyper-f3': 'Local SEO and mobile-first design',
+        'importech-client': 'Tech store · Argentina',
+        'importech-need': 'A phone and tech store that needed to show its catalog online and receive purchase inquiries.',
+        'importech-f1': 'Catalog with search, brand filters and pagination',
+        'importech-f2': 'Product page with gallery and WhatsApp inquiries',
+        'importech-f3': 'Technical SEO: structured data and sitemap',
+        'reparapp-note': 'The testimonials and figures shown on the site are sample data.',
+        'origin-label': 'Built as part of my studies at',
         'card-hyper': 'Hyperbaric oxygen therapy service',
         'card-importech': 'Online tech store',
         'card-reparapp': 'Job request portal',
@@ -199,7 +247,7 @@ const translations = {
         'submit-4': 'Send message',
         'note-4': 'I will reply within 48 hours.',
         'rights': 'All rights reserved',
-        'footer-tagline': 'Full-Stack Java Developer. I design and build websites end to end.',
+        'footer-tagline': 'Full-Stack Web Developer. I design and build websites end to end.',
         'footer-cta-eyebrow': 'Got an idea?',
         'footer-cta-title': "Let's talk",
         'footer-nav': 'Navigation',
@@ -225,6 +273,9 @@ const translations = {
         'tag-text': 'Em busca de novos desafios! 🚀',
         'hi': 'Olá! Meu nome é',
         'about': 'Desenvolvedor full-stack formado no curso Técnico Universitário em Programação da Universidade Tecnológica Nacional (UTN). Tenho experiência em projetos profissionais, pessoais e acadêmicos, trabalhando com Java e Spring no backend, bancos de dados, Angular e TypeScript. Projeto e desenvolvo sites cobrindo todo o processo: da concepção e do design até a implementação e a publicação.',
+        'role': 'Desenvolvedor Web Full-Stack',
+        'wa-cta': 'Escreva no WhatsApp',
+        'wa-text': 'Olá Daniel, vi seu portfólio e quero falar sobre um projeto.',
         'cv': 'Baixar CV',
         'aria-email': 'Enviar e-mail',
         'aria-linkedin': 'Perfil do LinkedIn (abre em uma nova aba)',
@@ -234,7 +285,28 @@ const translations = {
         'eyebrow-1': 'Trajetória',
         'eyebrow-4': 'Vamos conversar',
         'title-2': 'Projetos em Destaque',
-        'description-2': 'Desafios técnicos que aplicam as tecnologias aprendidas.',
+        'description-2': 'Sites em produção para clientes reais e projetos da minha formação.',
+        'clients-kicker': 'Clientes reais',
+        'clients-title': 'Sites em produção',
+        'clients-desc': 'Negócios que hoje trabalham com estes sites.',
+        'academic-kicker': 'Formação',
+        'academic-title': 'Projetos acadêmicos',
+        'academic-desc': 'Desenvolvidos durante meus cursos e a graduação.',
+        'need-label': 'O desafio',
+        'done-label': 'O que eu fiz',
+        'visit-site': 'Visitar site',
+        'hyper-client': 'Instituto de la Visión · Buenos Aires',
+        'hyper-need': 'O Instituto precisava apresentar seu serviço de oxigenação hiperbárica e permitir que os pacientes marquem consulta sem complicação.',
+        'hyper-f1': 'Site em espanhol, inglês e português',
+        'hyper-f2': 'Agendamento direto pelo WhatsApp',
+        'hyper-f3': 'SEO local e design pensado para celular',
+        'importech-client': 'Loja de tecnologia · Argentina',
+        'importech-need': 'Uma loja de celulares e tecnologia que precisava mostrar seu catálogo online e receber consultas de compra.',
+        'importech-f1': 'Catálogo com busca, filtros por marca e paginação',
+        'importech-f2': 'Página de produto com galeria e consulta pelo WhatsApp',
+        'importech-f3': 'SEO técnico: dados estruturados e sitemap',
+        'reparapp-note': 'Os depoimentos e números exibidos no site são exemplos.',
+        'origin-label': 'Desenvolvido durante o curso de',
         'card-hyper': 'Serviço de oxigenoterapia hiperbárica',
         'card-importech': 'Loja online de tecnologia',
         'card-reparapp': 'Portal de solicitações de serviços',
@@ -293,7 +365,7 @@ const translations = {
         'submit-4': 'Enviar mensagem',
         'note-4': 'Respondo em até 48 horas.',
         'rights': 'Todos os direitos reservados',
-        'footer-tagline': 'Desenvolvedor Full-Stack Java. Projeto e construo sites de ponta a ponta.',
+        'footer-tagline': 'Desenvolvedor Web Full-Stack. Projeto e construo sites de ponta a ponta.',
         'footer-cta-eyebrow': 'Tem uma ideia?',
         'footer-cta-title': 'Vamos conversar',
         'footer-nav': 'Navegação',
@@ -349,6 +421,13 @@ function applyLanguage(lang) {
     const langLabel = `${dict['lang-label']}: ${current.getAttribute('aria-label')}`;
     btnLanguage.setAttribute('aria-label', langLabel);
     btnLanguage.title = langLabel;
+
+    // WhatsApp: el mensaje que llega ya escrito va en el idioma elegido.
+    document.querySelectorAll('[data-wa]').forEach((link) => {
+        const url = new URL(link.href);
+        url.searchParams.set('text', dict['wa-text']);
+        link.href = url.toString();
+    });
 
     // Accesibilidad y SEO: deja el atributo lang del documento al día.
     document.documentElement.lang = lang;
@@ -620,6 +699,66 @@ document.querySelectorAll('.card-web').forEach((card) => {
     card.addEventListener('focusout', (e) => {
         if (!card.contains(e.relatedTarget)) stop();
     });
+});
+
+/* =========================================================
+   VITRINA DE CLIENTES: las capturas pasan solas mientras la
+   tarjeta está en pantalla; las miniaturas permiten elegir.
+   ========================================================= */
+const SHOT_MS = 4000;
+
+document.querySelectorAll('.showcase-item').forEach((item) => {
+    const imgs = item.querySelectorAll('.showcase-gallery img');
+    const thumbs = item.querySelectorAll('.showcase-thumb');
+    item.style.setProperty('--shot-ms', `${SHOT_MS}ms`);
+
+    let i = 0;
+    let timer = null;
+    let inView = false;
+    let hovered = false;
+
+    const show = (n) => {
+        i = n;
+        imgs.forEach((img, k) => img.classList.toggle('active', k === n));
+        thumbs.forEach((t, k) => {
+            t.classList.toggle('is-active', k === n);
+            t.setAttribute('aria-pressed', String(k === n));
+        });
+    };
+
+    const canPlay = () => imgs.length > 1 && !prefersReducedMotion && inView && !hovered;
+
+    const schedule = () => {
+        clearTimeout(timer);
+        // reinicia la barra de progreso para que coincida con el temporizador
+        item.classList.remove('is-playing', 'is-paused');
+        void item.offsetWidth;
+        item.classList.toggle('is-playing', canPlay());
+        if (canPlay()) timer = setTimeout(() => { show((i + 1) % imgs.length); schedule(); }, SHOT_MS);
+    };
+
+    thumbs.forEach((t, k) => t.addEventListener('click', () => { show(k); schedule(); }));
+
+    // en hover se pausa para poder mirar la captura con calma
+    item.addEventListener('mouseenter', () => {
+        hovered = true;
+        clearTimeout(timer);
+        item.classList.add('is-paused');
+    });
+    item.addEventListener('mouseleave', () => { hovered = false; schedule(); });
+
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        item.classList.add('is-visible');
+        return;
+    }
+
+    new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            inView = entry.isIntersecting;
+            if (inView) item.classList.add('is-visible');
+            schedule();
+        });
+    }, { threshold: 0.25 }).observe(item);
 });
 
 /* =========================================================
