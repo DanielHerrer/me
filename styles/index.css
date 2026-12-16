@@ -1636,13 +1636,15 @@ textarea {
 .showcase-thumbs {
     display: flex;
     justify-content: center;
-    gap: 0.6rem;
+    gap: clamp(0.35rem, 1vw, 0.6rem);
     margin-top: 1.1rem;
 }
 
 .showcase-thumb {
     position: relative;
-    width: 88px;
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 88px;
     aspect-ratio: 16 / 10;
     padding: 0;
     border: 1px solid var(--color-border);
